@@ -1,7 +1,110 @@
-# Retail Workbench — Portfolio
+# 门店工作台 · Store Workbench
 
-A standalone, interactive overview of a retail operations workbench built around real frontline workflows. This portfolio describes the system's capabilities, high-level architecture, and development milestones without exposing operational records or the private implementation.
+> 一项由零售门店实际运营需求驱动的个人数字化项目。  
+> **[打开中文交互式作品集 →](https://1258998781-arch.github.io/store-workbench-portfolio/)**  
+> [真实界面展示](https://1258998781-arch.github.io/store-workbench-portfolio/#gallery) · [流程效率](https://1258998781-arch.github.io/store-workbench-portfolio/#efficiency) · [开发历程](https://1258998781-arch.github.io/store-workbench-portfolio/#history) · [模块及架构](https://1258998781-arch.github.io/store-workbench-portfolio/#modules)
 
-**This repository contains only the public showcase website.** The production application, business data, customer information, credentials, and internal service endpoints are not included. Illustrative diagrams describe broad functional relationships rather than deployment details.
+**ZHANG RONGCHUAN · 2026**
 
-Open `index.html` in a modern browser to explore the showcase. The site has no backend, account requirement, external API dependency, or business-data connection.
+## 项目是什么
+
+从自动生成每日交接表开始，持续把门店中的数据整理、库存查询、扫码盘点、商品找货、活动与租赁、现场表单以及新品预订等重复任务，变成能在电脑和手机上使用、便于协作和维护的运营工具。
+
+项目由一线需求驱动，通过梳理流程、AI 辅助实现、测试验证与版本交付持续演进。
+
+这个仓库是项目的**公开技术作品集**，不是原工作台的源码仓库，也不提供可连接真实业务系统的入口。截图来自当前开发版的独立演示环境（代码统计以正式发布版为准），采用真实工作台界面，保留公开活动和商品型号名称，个人信息及经营敏感字段均经脱敏处理。
+
+## 真实界面展示
+
+点击网页可放大截图，查看实际界面和功能说明。
+
+### 桌面端 · 运营与查询
+
+| 今日交接 | 运营总览 |
+|:--|:--|
+| ![今日交接真实演示界面](assets/handover.png) | ![运营总览真实演示界面](assets/operations.png) |
+| 整合每日待办、排班、器材交接与报表生成 | 汇总待办、活动与客流，呈现异常提醒 |
+
+| 库存看板 | 活动看板 |
+|:--|:--|
+| ![桌面库存查询真实演示界面](assets/inventory-desktop.png) | ![活动看板真实演示界面](assets/activities.png) |
+| 按机型及规格组织库存，提示零库存 | 显示活动状态、报名与到场预测 |
+
+### 现场表单 · 租赁打印
+
+![真实租赁单打印界面，原表单身份信息去除](assets/rental-print.png)
+
+真实打印界面支持自动填充与批量打印，减少重复抄写。表单姓名、单号、金额、日期均为示例。
+
+### 手机端 · 现场操作
+
+| 库存树 | 盘点任务 | 实时扫码 |
+|:--|:--|:--|
+| <img src="assets/inventory-mobile.png" width="220" alt="手机库存查询真实界面" /> | <img src="assets/stocktake.png" width="220" alt="智能盘点任务真实界面" /> | <img src="assets/stocktake-scan.png" width="220" alt="扫码器真实界面及模拟条码输入" /> |
+| 按机型、配置与颜色定位商品 | 实时查看分类进度与复核状态 | 连续识别示例条码并呈现核对反馈 |
+
+*图片为真实工作台的独立脱敏演示。公开活动及商品型号名称保留；姓名、业务数量、预测值、订单和其他敏感信息已替换或移除。扫码视频画面采用虚构条码标签，无真实产品序列号。*
+
+## 三项工作流效率
+
+| 工作场景 | 原流程估算 | 新流程 | 数据口径 |
+|:--|--:|--:|:--|
+| 交接表生成与发送 | 约 30 分钟 | **约 1 分钟** | 完整取数、生成并发送流程，单次实测 **45 秒** |
+| 库存快速查询 | 约 60 秒 | **约 10 秒** | 代表性操作估算 |
+| 现场订单与表单处理 | 约 3 分钟 | **约 1 分钟** | 代表性操作估算 |
+
+以上为用户实测和工作流程估算，不等同于全部实际使用场景的统计结果。
+
+## 开发工作量
+
+| 指标 | 已核实规模 |
+|:--|--:|
+| 正式版应用非空代码行 | **98,586** |
+| 应用文件数 | 504 |
+| 测试非空代码行 | **40,160** |
+| 测试文件数 | 269 |
+| Git 主线提交 | **243** |
+| 正式发布版本 | **199** |
+
+统计截至 2026 年 12 月 28 日末。应用行数包括前后端及打包查看器，不包括测试、文档、工具与 vendor；测试代码另列。Git 可追溯记录自 10 月 2 日开始，9 月未覆盖；73 天有提交，71 天有正式发布。代码量指原项目正式版本，不是本作品集仓库的代码量。
+
+| 月份 | 提交 | 正式发布 |
+|:--|--:|--:|
+| 9 月 | 未覆盖 | 未覆盖 |
+| 10 月 | 83 | 53 |
+| 11 月 | 56 | 50 |
+| 12 月（截至 28 日） | 104 | 96 |
+| 合计 | **243** | **199** |
+
+## 项目历程
+
+- **9 月 14 日**：自测发出第一封自动交接邮件，验证重复报表自动化方向。
+- **10 月 2 日**：可核实的 Git 发布历史开始，持续完善门店日常运营工具。
+- **11—12 月**：随新品任务完善预订、提货核验、购机权益与现场协作工作流，快速响应业务需求。
+- **12 月 22 日**：纪念门店工作台稳定运行百日。
+- **12 月 28 日**：正式版本规模达到 98,586 行应用代码、40,160 行测试代码。
+
+## 12 个功能领域
+
+| 领域 | 代表功能 |
+|:--|:--|
+| 经营交接与报告 | 数据整理、交接表、周报月报 |
+| 销售分析与预测 | 历史趋势、报表解析、预测回放 |
+| 库存与扫码盘点 | 多端查库存、连续扫码、异常核对 |
+| 货位与空间可视化 | 商品与货位关联、三维空间浏览 |
+| 活动课堂 | 报名、签到引导、趋势分析 |
+| 顾客服务 | 服务记录、顾客档案、售后任务 |
+| 设备租赁 | 器材管理、表单自动填充与打印 |
+| 新品预订与权益 | 预订、提货核验、权益使用记录 |
+| 客流与环境分析 | 时段趋势、天气参考 |
+| 排班与团队协作 | 班次、日历、协作入口 |
+| 样片、知识与展示 | 媒体展示、现场知识辅助 |
+| 平台底座与持续更新 | 共享组件、验证、版本交付 |
+
+交互式作品集提供模块展开、领域筛选、关键词搜索及五类概念架构切换。展示架构仅说明功能职责，不代表原系统的具体内部存储和连接细节。
+
+**[访问完整交互式作品集](https://1258998781-arch.github.io/store-workbench-portfolio/)**
+
+---
+
+本公开仓库只含展示网页代码和经过脱敏的静态演示截图，不含原业务系统源码、真实业务数据或内部配置。
