@@ -2,9 +2,11 @@
 
 **[打开作品集网页 →](https://1258998781-arch.github.io/store-workbench-portfolio/)**
 
-[界面截图](https://1258998781-arch.github.io/store-workbench-portfolio/#gallery) · [操作用时](https://1258998781-arch.github.io/store-workbench-portfolio/#efficiency) · [开发记录](https://1258998781-arch.github.io/store-workbench-portfolio/#history) · [功能模块](https://1258998781-arch.github.io/store-workbench-portfolio/#modules)
+[使用记录](https://1258998781-arch.github.io/store-workbench-portfolio/#usage) · [界面截图](https://1258998781-arch.github.io/store-workbench-portfolio/#gallery) · [操作用时](https://1258998781-arch.github.io/store-workbench-portfolio/#efficiency) · [开发记录](https://1258998781-arch.github.io/store-workbench-portfolio/#history) · [功能模块](https://1258998781-arch.github.io/store-workbench-portfolio/#modules)
 
 **ZHANG RONGCHUAN · 2026**
+
+持续开发 · 最近正式版本 **v2026.12.28.6**（2026.12.28）
 
 ## 项目介绍
 
@@ -12,7 +14,7 @@
 
 ## 界面截图
 
-截图来自开发版。保留公开商品和活动名称，人员、订单、经营数值均为示例或已隐去；扫码画面使用模拟条码。本仓库仅含展示页和截图，不含原业务源码、配置或真实数据。
+截图来自开发版。保留公开商品和活动名称，人员、订单、经营数值均为示例或已隐去；扫码画面使用模拟条码。本仓库不含原业务源码、配置、真实身份或经营明细；使用记录仅公开匿名汇总。
 
 ### 桌面端（16:10）
 
@@ -38,6 +40,22 @@
 |:--|:--|:--|
 | <img src="assets/inventory-mobile.png" width="220" alt="手机库存查询" /> | <img src="assets/stocktake.png" width="220" alt="盘点任务" /> | <img src="assets/stocktake-scan.png" width="220" alt="扫码识别，模拟条码输入" /> |
 | 机型、套机、颜色 | 分类进度、待复盘 | 一维码识别、实时核对 |
+
+## 实际使用记录
+
+2026.11.04 — 2026.12.20
+
+| 已记录 HTTP 请求 | 有记录日期 | 日均请求（记录日） |
+|--:|--:|--:|
+| **10,472** | **47 天** | **223 次** |
+
+来源：11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。
+
+页面类请求 7,914（75.6%），表单类 2,558（24.4%）。单日峰值 771 次（12/02）。
+
+模块请求排行（按模块归类 · 全部 10,472 条 · 前 5 项）：今日交接 2,812 次、库存管理 2,073 次、系统维护 1,833 次、活动管理 1,225 次、经营分析 1,011 次。
+
+[查看请求量图表](https://1258998781-arch.github.io/store-workbench-portfolio/#usage)
 
 ## 日常操作用时
 
@@ -75,6 +93,17 @@
 - **11—12 月**：新增预订、提货核验、购机权益。
 - **12 月 22 日**：稳定运行百日。
 - **12 月 28 日**：98,586 行应用代码、40,160 行测试代码。
+
+## 近期正式发布
+
+| 日期 | 版本 | 更新 |
+|:--|:--|:--|
+| 12/28 17:02 | v2026.12.28.6 | 购机配置识别；库存与销售报表并行导出。 |
+| 12/28 15:01 | v2026.12.28.5 | 报表导出焦点：修复页面焦点和自动返回。 |
+| 12/28 12:51 | v2026.12.28.4 | 导出实时进度；简化活动确认操作。 |
+| 12/28 12:18 | v2026.12.28.3 | 活动抵扣入口：保留报名及抵扣。 |
+| 12/28 11:47 | v2026.12.28.2 | 旧平板兼容：修复签到屏动态背景。 |
+| 12/28 11:01 | v2026.12.28.1 | 课堂签到屏：扩大二维码、支持日期预览。 |
 
 ## 12 个功能模块
 
