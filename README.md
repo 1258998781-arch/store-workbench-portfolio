@@ -18,25 +18,25 @@
 
 点击网页可放大截图，查看实际界面和功能说明。
 
-### 桌面端 · 运营与查询
+### 桌面端 · 16:10 实际界面
 
 | 今日交接 | 运营总览 |
 |:--|:--|
-| ![今日交接真实演示界面](assets/handover.png) | ![运营总览真实演示界面](assets/operations.png) |
+| <img src="assets/handover.png" width="350" alt="今日交接真实演示界面" /> | <img src="assets/operations.png" width="350" alt="运营总览真实演示界面" /> |
 | 整合每日待办、排班、器材交接与报表生成 | 汇总待办、活动与客流，呈现异常提醒 |
 
 | 库存看板 | 活动看板 |
 |:--|:--|
-| ![桌面库存查询真实演示界面](assets/inventory-desktop.png) | ![活动看板真实演示界面](assets/activities.png) |
+| <img src="assets/inventory-desktop.png" width="350" alt="桌面库存查询真实演示界面" /> | <img src="assets/activities.png" width="350" alt="活动看板真实演示界面" /> |
 | 按机型及规格组织库存，提示零库存 | 显示活动状态、报名与到场预测 |
 
 ### 现场表单 · 租赁打印
 
-![真实租赁单打印界面，原表单身份信息去除](assets/rental-print.png)
+<img src="assets/rental-print.png" width="350" alt="真实租赁单打印界面，原表单身份信息去除" />
 
 真实打印界面支持自动填充与批量打印，减少重复抄写。表单姓名、单号、金额、日期均为示例。
 
-### 手机端 · 现场操作
+### 手机端 · 统一 iPhone 17 外框
 
 | 库存树 | 盘点任务 | 实时扫码 |
 |:--|:--|:--|
