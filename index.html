@@ -104,23 +104,14 @@
   .types-track i{background:linear-gradient(90deg,#2548cc,#5577d9)}
   .types-track i:last-child{background:linear-gradient(90deg,#8aa6e8,#b8c9f3)}
   .meter i{background:linear-gradient(90deg,#547cdf,#9cb5ef)}
-/* Motion is additive: the complete page is the default render. */
+/* Only decoration and plot fills move. The cards, labels and screenshots stay put. */
 @media screen and (prefers-reduced-motion: no-preference){
-  .stat strong .motion-digit-window,.usage-kpi strong .motion-digit-window{font:inherit;color:inherit;display:inline-block;vertical-align:bottom;overflow:hidden}
-  .stat strong .motion-digit,.usage-kpi strong .motion-digit{display:inline-block;font:inherit;color:inherit}
-  .stat strong,.usage-kpi strong{white-space:nowrap}
-  .motion-digit::before{content:attr(data-digit)}
-
-  /* Keep entry motion inside the page; no change to the scroll container. */
-  @supports (overflow:clip){.main{overflow-x:clip;overflow-y:visible}.eff-time,.types-labels,.monthrow{overflow:clip}}
   .motion-rail{position:relative}
   .motion-rail::after{content:"";position:absolute;left:7px;top:9px;width:2px;height:var(--rail-length,0px);
     background:linear-gradient(#87a4e7,#2548be);transform:scaleY(var(--rail-progress,0));transform-origin:top;pointer-events:none}
   .motion-rail li::before{z-index:1}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto!important}}
-
-@media screen and (prefers-reduced-motion: no-preference){.motion-reader{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;user-select:none}}
 </style>
 </head>
 <body>
@@ -132,7 +123,7 @@
 <section class="section" id="usage"><div class="section-head"><div><span class="kicker">01</span><h2>实际使用记录</h2></div><small>2026.11.04 — 2026.12.20</small></div><div class="usage-kpis"><article class="usage-kpi total"><span>已记录 HTTP 请求</span><strong>10,472</strong><small>页面及表单类请求</small></article><article class="usage-kpi"><span>有记录日期</span><strong>47 <em>天</em></strong><small>仅计有数据的日期</small></article><article class="usage-kpi"><span>日均请求</span><strong>223 <em>次</em></strong><small>按有记录日期计算</small></article></div><div class="usage-layout"><article class="panel usage-timeline"><div class="chart-head"><div><h3>请求量</h3><small class="usage-unit">仅汇总有记录日期</small></div><div class="chart-buttons" role="group" aria-label="记录粒度"><button type="button" class="usage-switch" data-grain="week" aria-pressed="true">按周</button><button type="button" class="usage-switch" data-grain="day" aria-pressed="false">按日</button></div></div><div id="usage-readout" class="usage-readout" aria-live="polite"></div><noscript><p class="rank-scope">按周请求量（从 11 月 4 日起）：1,169、1,680、971、1,256、2,243、1,429、1,724 次。</p></noscript><div class="usage-axis"><span id="usage-max"></span><span>0 起算</span></div><div class="usage-scroll"><div id="usage-plot" class="usage-plot" aria-label="HTTP请求量柱状图"></div></div><div class="usage-legend"><span><i class="observed-swatch"></i>有记录</span><span><i class="unobserved-swatch"></i>未覆盖</span><small>单日峰值 771（12/02） · 点击柱子查看</small></div></article><article class="panel usage-rank"><div class="chart-head"><h3>模块请求排行</h3></div><p class="rank-scope">按模块归类 · 全部 10,472 条 · 前 5 项</p><ol class="rank-list"><li><span class="rank-label">今日交接</span><span class="rank-count">2,812 <small>26.9%</small></span><div class="rank-track" aria-hidden="true"><i style="width:100.000%"></i></div></li><li><span class="rank-label">库存管理</span><span class="rank-count">2,073 <small>19.8%</small></span><div class="rank-track" aria-hidden="true"><i style="width:73.720%"></i></div></li><li><span class="rank-label">系统维护</span><span class="rank-count">1,833 <small>17.5%</small></span><div class="rank-track" aria-hidden="true"><i style="width:65.185%"></i></div></li><li><span class="rank-label">活动管理</span><span class="rank-count">1,225 <small>11.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:43.563%"></i></div></li><li><span class="rank-label">经营分析</span><span class="rank-count">1,011 <small>9.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:35.953%"></i></div></li></ol></article></div><article class="panel usage-types"><div class="types-title"><h3>请求类别</h3><small>访问记录分类</small></div><div class="types-inner"><div class="types-labels"><span><i class="type-page"></i>页面类 <b>7,914</b> <small>75.6%</small></span><span><i class="type-form"></i>表单类 <b>2,558</b> <small>24.4%</small></span></div><div class="types-track" aria-label="页面类请求 75.6%，表单类请求 24.4%"><i style="width:75.5730%"></i><i style="width:24.4270%"></i></div></div></article><p class="usage-scope">11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。</p></section><section class="section" id="efficiency"><div class="section-head"><div><span class="kicker">02</span><h2>日常操作用时</h2></div></div><div class="efficiency">
 <article class="eff-card"><div class="kind">原用时估算</div><h3>生成并发送交接表</h3><div class="eff-time"><span class="old">约 30 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:3.33%"></i></div></div></div><p><span class="measured">单次实测 45 秒</span>（取数至邮件发出）。</p><small>按 1 分钟保守计。</small></article>
 <article class="eff-card"><div class="kind">操作耗时估算</div><h3>库存查询</h3><div class="eff-time"><span class="old">约 60 秒</span><span class="arr">→</span><span class="after">约 10 秒</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:16.67%"></i></div></div></div><p>手机、电脑查库存。</p></article>
-<article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section><section class="section" id="gallery"><div class="section-head"><div><span class="kicker">03</span><h2>界面截图</h2><p>点击图片放大</p></div><small>开发版 · 示例数据</small></div><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="lazy" decoding="async" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></section><section class="section" id="history">
+<article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section><section class="section" id="gallery"><div class="section-head"><div><span class="kicker">03</span><h2>界面截图</h2><p>点击图片放大</p></div><small>开发版 · 示例数据</small></div><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="eager" decoding="async" fetchpriority="low" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></section><section class="section" id="history">
 <div class="section-head"><div><span class="kicker">04</span><h2>开发记录</h2></div></div>
 <div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><noscript><p>10、11、12 月分别提交 83、56、104 次，发布 53、50、96 个版本。</p></noscript><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
 <li><time>09.14</time><b>首封自动交接邮件</b><p>自测发出，随后供团队使用。</p></li>
@@ -209,211 +200,150 @@ function setUsageChart(grain){const items=grain==='week'?usageWeeks(usageDaily):
 document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click',()=>setUsageChart(b.dataset.grain)));setUsageChart(usageDefaultGrain);
 </script>
 <script>
-/* Reveal once. A long swipe, anchor jump, or broken script never hides content. */
+/* One-way progress for the real bar fills. Never transform or fade an image ancestor. */
 (() => {
-  if (!window.matchMedia || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let stop = () => {};
-  function configure() {
-    stop();
-    stop=()=>{};
-    if (reduce.matches || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-    const pending = new WeakMap(), active = new Set(), ease = 'cubic-bezier(.2,.72,.2,1)';
-    const inView = new IntersectionObserver(entries => {
-      for (const {target: el, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        inView.unobserve(el);
-        const effects = pending.get(el);
-        pending.delete(el);
-        if (effects) effects.forEach(fn=>fn());
-      }
-    }, {threshold: 0, rootMargin: '0px 0px -4% 0px'});
-    function watch(el, fn) {
-      if (pending.has(el)) pending.get(el).push(fn);
-      else{pending.set(el,[fn]);inView.observe(el)}
+  if (!window.matchMedia || !('IntersectionObserver' in window)) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  let cleanup=()=>{},wasPrinted=false;
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  function configure(){
+    cleanup();
+    if(reduced.matches||!motion.matches||wasPrinted)return;
+    const chartGroups=new Map(),active=new Set(),titles=new Set(),animations=new Set();
+    let frame=0,lastFrame=0,observer,titleObserver;
+    function restored(state){
+      const {el,transform,origin}=state;
+      el.style.transform=transform;el.style.transformOrigin=origin;
     }
-    function play(el, frames, duration, delay=0) {
-      const a = el.animate(frames, {duration, delay, easing:ease, fill:'backwards'});
-      active.add(a); a.onfinish = a.oncancel = () => active.delete(a);
+    function finish(g){
+      for(const state of g.fills)restored(state);
+      if(g.rail)g.el.style.setProperty('--rail-progress','1');
+      active.delete(g);chartGroups.delete(g.el);observer?.unobserve(g.el);
     }
-    const all = (selector, fn) => document.querySelectorAll(selector).forEach(fn);
-    all('.stat,.usage-kpi', card => watch(card, () => {
-      // Lift only the published digits; no provisional numbers or live announcements.
-      const strong = card.querySelector('strong'), node = strong.firstChild;
-      if (!node || node.nodeType !== Node.TEXT_NODE) return;
-      const match = node.nodeValue.match(/^([\d,]+)(\s*)$/);
-      if (!match) return;
-      const box = document.createElement('span');
-      box.className = 'motion-digit-window'; box.setAttribute('aria-hidden','true');
-      for (const ch of match[1]) {
-        const d = document.createElement('i'); d.className='motion-digit'; d.dataset.digit=ch; box.append(d);
-      }
-      // Keep the accessible text and exact spacing intact, also during the reveal.
-      const original = node.nodeValue;
-      const label = document.createElement('span'); label.className='motion-reader'; label.textContent=match[1];
-      node.replaceWith(label,box,document.createTextNode(match[2]));
-      [...box.children].forEach((d,i) => play(d,[{transform:'translateY(.75em)',opacity:.14},{transform:'none',opacity:1}],540,i*28));
-      // Restore original DOM promptly: search, selection and copy see one real number.
-      const restore=()=>{if(!box.isConnected)return;box.nextSibling?.remove();box.remove();label.replaceWith(document.createTextNode(original));};
-      restores.add(restore); setTimeout(()=>{restore();restores.delete(restore)},850);
-    }));
-    // Link the reveal to downward scroll, but settle by time if scrolling stops.
-    // Each group shares one geometry read per frame. Never animate layout widths.
-    const linked=new Map();
-    let motionFrame=0;
-    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-    function finishGroup(group) {
-      const task=linked.get(group);if(!task)return;
-      task.animations.forEach(({a})=>a.cancel());linked.delete(group);
-    }
-    function updateMotion(now) {
-      motionFrame=0;
-      const vh=window.innerHeight;
-      for(const [group,task] of linked){
-        const rect=group.getBoundingClientRect();
-        if(task.hold && now-task.hold.time<2500 && rect.bottom>=-80 && rect.top<=vh+80)continue;
-        const distance=clamp(vh*.41,160,430);
-        // Monotonic progress prevents replay/flicker on a small reverse scroll.
-        const scrolled=clamp((task.top-rect.top)/distance,0,1)*task.total;
-        const elapsed=now-task.start;
-        task.progress=Math.max(task.progress,elapsed,scrolled);
-        if(task.progress>=task.total || !group.isConnected || rect.bottom < -80 || rect.top>vh+80){finishGroup(group);continue}
-        task.animations.forEach(({a})=>{a.currentTime=task.progress});
-      }
-      if(linked.size)motionFrame=requestAnimationFrame(updateMotion)
-    }
-    function scrub(group,el,frames,duration,delay=0) {
-      let task=linked.get(group);
-      if(!task){task={top:group.getBoundingClientRect().top,start:performance.now(),progress:0,total:0,animations:[]};linked.set(group,task)}
-      const a=el.animate(frames,{duration,delay,easing:ease,fill:'both'});
-      a.pause();a.currentTime=task.progress;active.add(a);a.oncancel=()=>active.delete(a);
-      task.animations.push({a});task.total=Math.max(task.total,duration+delay);
-      if(!motionFrame)motionFrame=requestAnimationFrame(updateMotion)
-    }
-    // A touch/click must hit the same control on press and release.
-    // Freeze its moving ancestors during the gesture; settle only after the click.
-    function holdInteracting(event){
-      for(const [group,task] of linked)if(group.contains(event.target)){
-        task.hold={id:event.pointerId,time:performance.now()}
+    function draw(g,p){
+      if(g.rail){g.el.style.setProperty('--rail-progress',p.toFixed(4));return}
+      const n=g.fills.length,stagger=Math.min(.24,(n-1)*.055);
+      let offset=0;
+      for(let i=0;i<n;i++){
+        const f=g.fills[i];if(!f.el.isConnected)continue;
+        let q;
+        if(g.axis==='stack'){
+          // Draw contiguous fractions of one stack without changing its real widths.
+          q=clamp((p-offset)/f.fraction);
+          offset+=f.fraction;
+        }else{
+          const delay=n>1?stagger*i/(n-1):0;
+          q=clamp((p-delay)/(1-delay));
+        }
+        const eased=g.axis==='stack'?q:1-Math.pow(1-q,2);
+        f.el.style.transform=(g.axis==='y'?'scaleY(':'scaleX(')+eased.toFixed(4)+')';
       }
     }
-    function releaseInteracting(event){
-      for(const [group,task] of linked)if(task.hold?.id===event.pointerId){
-        const held=task.hold;
-        setTimeout(()=>{if(linked.get(group)===task && task.hold===held)finishGroup(group)},185)
+    function step(now){
+      frame=0;
+      const vh=innerHeight,dt=Math.min(80,Math.max(8,now-(lastFrame||now-16)));
+      lastFrame=now;
+      // Batch geometry reads before the transforms are written.
+      const visible=[...active].map(g=>[g,g.el.getBoundingClientRect()]);
+      for(const [g,r] of visible){
+        if(!g.el.isConnected||r.bottom<=0||r.top>=vh+100||!r.width){finish(g);continue}
+        if(g.start===null)g.start=now;
+        const byScroll=clamp((vh-r.top)/Math.max(180,Math.min(350,vh*.42)));
+        const byTime=clamp((now-g.start)/920);
+        // Forward-only, eased towards the furthest point seen. Reversing the
+        // gesture cannot reset, flash, or shrink a bar already shown.
+        g.goal=Math.max(g.goal,byScroll,byTime);
+        g.progress+=(g.goal-g.progress)*(1-Math.exp(-dt/105));
+        if(g.goal===1&&g.progress>=.996){finish(g);continue}
+        draw(g,g.progress);
       }
+      if(active.size)frame=requestAnimationFrame(step);
+      else lastFrame=0;
     }
-    function focusInteracting(event){
-      for(const [group,task] of linked)if(group.contains(event.target)&&!task.hold)finishGroup(group)
-    }
-    function clickInteracting(event){
-      const matches=[...linked.keys()].filter(group=>group.contains(event.target));
-      requestAnimationFrame(()=>matches.forEach(finishGroup))
-    }
-    document.addEventListener('focusin',focusInteracting);
-    document.addEventListener('pointerdown',holdInteracting,{passive:true,capture:true});
-    document.addEventListener('pointerup',releaseInteracting,{passive:true,capture:true});
-    document.addEventListener('pointercancel',releaseInteracting,{passive:true,capture:true});
-    document.addEventListener('click',clickInteracting);
-    function side(el,dir,delay=0){
+    function ensureFrame(){if(!frame)frame=requestAnimationFrame(step)}
+    observer=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const g=chartGroups.get(e.target);if(!g)continue;
+        if(e.isIntersecting){active.add(g);ensureFrame()}
+        else if(g.start!==null && (e.boundingClientRect.bottom<=0||e.boundingClientRect.top>=innerHeight+100))finish(g)
+        else if(e.boundingClientRect.bottom<=0)finish(g);
+      }
+    },{threshold:0});
+    function bars(el,selector,axis='x'){
       if(!el)return;
-      watch(el,()=>{
-        const desktop=innerWidth>760,clipped=CSS.supports('overflow','clip');
-        const rect=el.getBoundingClientRect(), room=dir<0?rect.left:innerWidth-rect.right;
-        const offset=clipped?(desktop?76:30):Math.max(0,Math.min(desktop?76:30,room-2));
-        scrub(el,el,[{transform:'translate3d('+(dir*offset)+'px,8px,0)',opacity:.46},{transform:'none',opacity:1}],840,delay);
-        const shot=el.querySelector('.zoom-shot img'),caption=el.querySelector('.gallery-caption');
-        if(shot)scrub(el,shot,[{transform:'translate3d('+(-dir*offset*.30)+'px,0,0) scale(.97)',opacity:.74},{transform:'none',opacity:1}],780,delay+75);
-        if(caption)scrub(el,caption,[{transform:'translateY(20px)',opacity:.5},{transform:'none',opacity:1}],780,delay+125);
+      const r=el.getBoundingClientRect();
+      if(r.bottom<=0 || r.top<innerHeight*.58 || !r.width)return;
+      const fills=[...el.querySelectorAll(selector)].map(f=>({el:f,transform:f.style.transform,origin:f.style.transformOrigin,fraction:(parseFloat(f.style.width)||100)/100}));
+      if(!fills.length)return;
+      for(const f of fills)f.el.style.transformOrigin=axis==='y'?'center bottom':'left center';
+      const g={el,fills,axis,goal:0,progress:0,start:null,rail:false};
+      chartGroups.set(el,g);draw(g,0);observer.observe(el)
+    }
+    const each=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
+    each('.usage-plot',el=>bars(el,'.usage-bar:not(.missing) i','y'));
+    each('.rank-list',el=>bars(el,'.rank-track i'));
+    each('.eff-bars',el=>bars(el,'.track i'));
+    each('#chart-body',el=>bars(el,'.bar:not(.missing) i'));
+    each('.types-track',el=>bars(el,'i','stack'));
+    each('.module',el=>bars(el,'.meter i'));
+    // Top-to-bottom timeline accent, with its actual labels already visible.
+    const rail=document.querySelector('.timeline ol');
+    if(rail&&rail.lastElementChild){
+      rail.classList.add('motion-rail');
+      const sizeRail=()=>{
+        const b=rail.getBoundingClientRect(),l=rail.lastElementChild.getBoundingClientRect();
+        rail.style.setProperty('--rail-length',Math.max(1,l.top-b.top).toFixed(1)+'px')
+      };
+      sizeRail();
+      const r=rail.getBoundingClientRect();
+      if(r.bottom<=0||r.top<innerHeight*.58)rail.style.setProperty('--rail-progress','1');
+      else{
+        const g={el:rail,fills:[],axis:'y',goal:0,progress:0,start:null,rail:true};
+        chartGroups.set(rail,g);draw(g,0);observer.observe(rail)
+      }
+      window.addEventListener('resize',sizeRail);
+      rail._sizeMotionRail=sizeRail;
+    }
+    // Merely an understated first entrance for text-only, non-data headings.
+    // No transform on screenshots, their wrappers, cards, table labels or values.
+    if(Element.prototype.animate){
+      titleObserver=new IntersectionObserver(entries=>{
+        for(const e of entries){
+          if(!e.isIntersecting)continue;
+          titleObserver.unobserve(e.target);
+          const dir=titles.has(e.target)?-1:1,offset=innerWidth>760?20:6;
+          const a=e.target.animate([{transform:'translateX('+dir*offset+'px)'},{transform:'none'}],
+            {duration:460,easing:'cubic-bezier(.2,.72,.2,1)'});
+          animations.add(a);a.onfinish=a.oncancel=()=>animations.delete(a);
+        }
+      },{threshold:0,rootMargin:'0px 0px -2% 0px'});
+      each('.hero-copy,#gallery .section-head>div,#modules .section-head>div,#architecture .section-head>div',(el,i)=>{
+        if(i%2===0)titles.add(el);titleObserver.observe(el)
       })
     }
-    side(document.querySelector('.hero-copy'),-1);
-    side(document.querySelector('.hero-shot'),1,80);
-    all('.section-head>div', (el,i)=>side(el,i%2?1:-1));
-    all('.stat,.usage-kpi,.eff-card,.gallery-card,.release-item,.module', (el,i)=>side(el,i%2?1:-1,(i%3)*48));
-    side(document.querySelector('.usage-timeline'),-1);
-    side(document.querySelector('.usage-rank'),1,65);
-    side(document.querySelector('.usage-types'),-1);
-    side(document.querySelector('.release-layout>.panel'),-1);
-    side(document.querySelector('.timeline'),1,65);
-    side(document.querySelector('.flow-panel'),-1);
-    all('.timeline li',(el,i)=>watch(el,()=>scrub(el,el,[{transform:'translateY(26px)',opacity:.36},{transform:'none',opacity:1}],740,(i%3)*55)));
-    function numberSlide(group,el,delay=0){
-      if(!el)return;
-      scrub(group,el,[{transform:'translateY(.48em)',opacity:.3},{transform:'none',opacity:1}],680,delay)
+    function settleChanged(event){
+      const button=event.target.closest('.usage-switch,.chart-switch,.filters button,#search,#expand,#collapse');
+      if(!button)return;
+      // An interactive redraw should show its exact selected values immediately.
+      const section=button.closest('.section');
+      for(const g of [...chartGroups.values()])if(section?.contains(g.el))finish(g)
     }
-    function horizontal(group,fill,delay=0){
-      if(!fill)return;
-      fill.style.transformOrigin='left center';
-      scrub(group,fill,[{transform:'scaleX(0)',opacity:.38},{transform:'none',opacity:1}],960,delay)
-    }
-    all('.usage-plot',plot=>watch(plot,()=>{
-      const bars=[...plot.querySelectorAll('.usage-bar:not(.missing) i')],step=Math.min(64,380/Math.max(1,bars.length-1));
-      bars.forEach((bar,i)=>{
-        bar.style.transformOrigin='center bottom';
-        play(bar,[{transform:'scaleY(.02)',opacity:.45},{transform:'none',opacity:1}],790,step*i)
-      });
-      const mark=document.querySelector('#usage-readout b');if(mark)numberSlide(plot,mark,120)
-    }));
-    all('.rank-list',group=>watch(group,()=>{
-      group.querySelectorAll('li').forEach((row,i)=>{
-        const delay=i*94;
-        scrub(group,row.querySelector('.rank-label'),[{transform:'translateX(-15px)',opacity:.3},{transform:'none',opacity:1}],720,delay);
-        numberSlide(group,row.querySelector('.rank-count'),delay+70);
-        horizontal(group,row.querySelector('.rank-track i'),delay)
-      })
-    }));
-    all('.eff-card',group=>watch(group,()=>{
-      numberSlide(group,group.querySelector('.eff-time .old'),45);
-      numberSlide(group,group.querySelector('.eff-time .after'),160);
-      group.querySelectorAll('.track i').forEach((fill,i)=>horizontal(group,fill,100+i*175))
-    }));
-    all('#chart-body',group=>watch(group,()=>{
-      group.querySelectorAll('.monthrow').forEach((row,i)=>{
-        const bar=row.querySelector('.bar:not(.missing) i');
-        if(bar){horizontal(group,bar,i*112);numberSlide(group,row.querySelector('output'),i*112+66)}
-      })
-    }));
-    all('.usage-types',group=>watch(group,()=>{
-      // Keep both proportions contiguous: wipe the whole stack, never scale segment widths.
-      const track=group.querySelector('.types-track');
-      scrub(group,track,[{clipPath:'inset(0 100% 0 0)',opacity:.42},{clipPath:'inset(0 0% 0 0)',opacity:1}],1000,105);
-      group.querySelectorAll('.types-labels b').forEach((el,i)=>numberSlide(group,el,100+i*135))
-    }));
-    all('.module',group=>watch(group,()=>horizontal(group,group.querySelector('.meter i'),155)));
-    all('.heat-rows',group=>watch(group,()=>group.querySelectorAll('.heat-grid').forEach((row,i)=>{
-      scrub(group,row,[{clipPath:'inset(0 100% 0 0)',opacity:.35},{clipPath:'inset(0 0% 0 0)',opacity:1}],1120,i*142)
-    })));
-    // The timeline spine alone follows continuous scroll; it neither captures nor delays it.
-    const rail=document.querySelector('.timeline ol'), restores=new Set();
-    let rid=0, tracking=false;
-    function updateRail() {
-      rid=0; if(!rail || !rail.lastElementChild) return;
-      const box=rail.getBoundingClientRect(), last=rail.lastElementChild.getBoundingClientRect();
-      const length=Math.max(1,last.top-box.top), p=Math.min(1,Math.max(0,(innerHeight*.67-box.top-9)/length));
-      rail.style.setProperty('--rail-length',length.toFixed(1)+'px');
-      rail.style.setProperty('--rail-progress',p.toFixed(3));
-    }
-    function tick(){if(!rid)rid=requestAnimationFrame(updateRail)}
-    function track(enabled){
-      if(tracking===enabled)return;tracking=enabled;
-      if(enabled){window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick()}
-      else{window.removeEventListener('scroll',tick);window.removeEventListener('resize',tick)}
-    }
-    const near = new IntersectionObserver(entries=>track(entries.some(e=>e.isIntersecting)),{rootMargin:'30% 0px'});
-    if(rail){rail.classList.add('motion-rail');near.observe(rail)}
-    stop=()=>{
-      inView.disconnect();near.disconnect();track(false);cancelAnimationFrame(rid);
-      document.removeEventListener('focusin',focusInteracting);document.removeEventListener('pointerdown',holdInteracting,true);
-      document.removeEventListener('pointerup',releaseInteracting,true);document.removeEventListener('pointercancel',releaseInteracting,true);document.removeEventListener('click',clickInteracting);
-      cancelAnimationFrame(motionFrame);[...linked.keys()].forEach(finishGroup);active.forEach(a=>a.cancel());restores.forEach(fn=>fn());restores.clear();
-      if(rail){rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
+    document.addEventListener('click',settleChanged);
+    document.addEventListener('input',settleChanged);
+    cleanup=()=>{
+      cancelAnimationFrame(frame);observer.disconnect();titleObserver?.disconnect();
+      for(const g of [...chartGroups.values()])finish(g);
+      animations.forEach(a=>a.cancel());active.clear();
+      document.removeEventListener('click',settleChanged);
+      document.removeEventListener('input',settleChanged);
+      if(rail){window.removeEventListener('resize',rail._sizeMotionRail);delete rail._sizeMotionRail;rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
     };
   }
   configure();
-  if(reduce.addEventListener) reduce.addEventListener('change',configure);
-  else if(reduce.addListener) reduce.addListener(configure);
-  window.addEventListener('beforeprint',()=>stop());window.addEventListener('afterprint',configure);
+  if(reduced.addEventListener)reduced.addEventListener('change',configure);else if(reduced.addListener)reduced.addListener(configure);
+  window.addEventListener('beforeprint',()=>{wasPrinted=true;cleanup()});
+  window.addEventListener('afterprint',()=>{wasPrinted=false;configure()});
 })();
 </script>
 </body>
