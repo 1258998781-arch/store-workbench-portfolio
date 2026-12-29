@@ -112,7 +112,7 @@
   .motion-digit::before{content:attr(data-digit)}
 
   /* Keep entry motion inside the page; no change to the scroll container. */
-  @supports (overflow:clip){.main{overflow-x:clip;overflow-y:visible}}
+  @supports (overflow:clip){.main{overflow-x:clip;overflow-y:visible}.eff-time,.types-labels,.monthrow{overflow:clip}}
   .motion-rail{position:relative}
   .motion-rail::after{content:"";position:absolute;left:7px;top:9px;width:2px;height:var(--rail-length,0px);
     background:linear-gradient(#87a4e7,#2548be);transform:scaleY(var(--rail-progress,0));transform-origin:top;pointer-events:none}
@@ -301,10 +301,10 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
         const desktop=innerWidth>760,clipped=CSS.supports('overflow','clip');
         const rect=el.getBoundingClientRect(), room=dir<0?rect.left:innerWidth-rect.right;
         const offset=clipped?(desktop?76:30):Math.max(0,Math.min(desktop?76:30,room-2));
-        scrub(el,el,[{transform:'translate3d('+(dir*offset)+'px,8px,0)',opacity:.28},{transform:'none',opacity:1}],840,delay);
+        scrub(el,el,[{transform:'translate3d('+(dir*offset)+'px,8px,0)',opacity:.46},{transform:'none',opacity:1}],840,delay);
         const shot=el.querySelector('.zoom-shot img'),caption=el.querySelector('.gallery-caption');
-        if(shot)scrub(el,shot,[{transform:'translate3d('+(-dir*offset*.30)+'px,0,0) scale(.97)',opacity:.58},{transform:'none',opacity:1}],780,delay+75);
-        if(caption)scrub(el,caption,[{transform:'translateY(20px)',opacity:.24},{transform:'none',opacity:1}],780,delay+125);
+        if(shot)scrub(el,shot,[{transform:'translate3d('+(-dir*offset*.30)+'px,0,0) scale(.97)',opacity:.74},{transform:'none',opacity:1}],780,delay+75);
+        if(caption)scrub(el,caption,[{transform:'translateY(20px)',opacity:.5},{transform:'none',opacity:1}],780,delay+125);
       })
     }
     side(document.querySelector('.hero-copy'),-1);
@@ -320,7 +320,7 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
     all('.timeline li',(el,i)=>watch(el,()=>scrub(el,el,[{transform:'translateY(26px)',opacity:.36},{transform:'none',opacity:1}],740,(i%3)*55)));
     function numberSlide(group,el,delay=0){
       if(!el)return;
-      scrub(group,el,[{transform:'translateY(1.05em)',opacity:.14},{transform:'none',opacity:1}],680,delay)
+      scrub(group,el,[{transform:'translateY(.48em)',opacity:.3},{transform:'none',opacity:1}],680,delay)
     }
     function horizontal(group,fill,delay=0){
       if(!fill)return;
