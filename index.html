@@ -271,6 +271,7 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
       const vh=window.innerHeight;
       for(const [group,task] of linked){
         const rect=group.getBoundingClientRect();
+        if(task.hold && now-task.hold.time<2500 && rect.bottom>=-80 && rect.top<=vh+80)continue;
         const distance=clamp(vh*.41,160,430);
         // Monotonic progress prevents replay/flicker on a small reverse scroll.
         const scrolled=clamp((task.top-rect.top)/distance,0,1)*task.total;
@@ -289,12 +290,31 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
       task.animations.push({a});task.total=Math.max(task.total,duration+delay);
       if(!motionFrame)motionFrame=requestAnimationFrame(updateMotion)
     }
-    // The moment the visitor interacts with a card, its real controls are stable.
-    function finishInteracting(event){
-      for(const group of [...linked.keys()])if(group.contains(event.target))finishGroup(group)
+    // A touch/click must hit the same control on press and release.
+    // Freeze its moving ancestors during the gesture; settle only after the click.
+    function holdInteracting(event){
+      for(const [group,task] of linked)if(group.contains(event.target)){
+        task.hold={id:event.pointerId,time:performance.now()}
+      }
     }
-    document.addEventListener('focusin',finishInteracting);
-    document.addEventListener('pointerdown',finishInteracting,{passive:true});
+    function releaseInteracting(event){
+      for(const [group,task] of linked)if(task.hold?.id===event.pointerId){
+        const held=task.hold;
+        setTimeout(()=>{if(linked.get(group)===task && task.hold===held)finishGroup(group)},185)
+      }
+    }
+    function focusInteracting(event){
+      for(const [group,task] of linked)if(group.contains(event.target)&&!task.hold)finishGroup(group)
+    }
+    function clickInteracting(event){
+      const matches=[...linked.keys()].filter(group=>group.contains(event.target));
+      requestAnimationFrame(()=>matches.forEach(finishGroup))
+    }
+    document.addEventListener('focusin',focusInteracting);
+    document.addEventListener('pointerdown',holdInteracting,{passive:true,capture:true});
+    document.addEventListener('pointerup',releaseInteracting,{passive:true,capture:true});
+    document.addEventListener('pointercancel',releaseInteracting,{passive:true,capture:true});
+    document.addEventListener('click',clickInteracting);
     function side(el,dir,delay=0){
       if(!el)return;
       watch(el,()=>{
@@ -384,7 +404,8 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
     if(rail){rail.classList.add('motion-rail');near.observe(rail)}
     stop=()=>{
       inView.disconnect();near.disconnect();track(false);cancelAnimationFrame(rid);
-      document.removeEventListener('focusin',finishInteracting);document.removeEventListener('pointerdown',finishInteracting);
+      document.removeEventListener('focusin',focusInteracting);document.removeEventListener('pointerdown',holdInteracting,true);
+      document.removeEventListener('pointerup',releaseInteracting,true);document.removeEventListener('pointercancel',releaseInteracting,true);document.removeEventListener('click',clickInteracting);
       cancelAnimationFrame(motionFrame);[...linked.keys()].forEach(finishGroup);active.forEach(a=>a.cancel());restores.forEach(fn=>fn());restores.clear();
       if(rail){rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
     };
