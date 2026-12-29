@@ -96,6 +96,20 @@
 @media(max-width:950px){.usage-layout{grid-template-columns:minmax(0,1fr)}.release-log{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.links a[href="#usage"]{display:inline}.links a[href="#gallery"]{display:none}.build-state{gap:7px;margin-top:14px}.build-state time{width:auto}.usage-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.usage-kpi.total{grid-column:1/-1}.usage-kpi{padding:14px 15px}.usage-kpi.total strong{font-size:2.75rem}.usage-kpi strong{font-size:2rem}.usage-layout{gap:10px;margin-top:10px}.release-log{gap:8px}.release-item{padding:13px}.usage-readout{height:52px;min-height:52px;align-content:center}.usage-readout b{font-size:1.25rem}.usage-legend small{margin-left:0}}
 @media(max-width:420px){.usage-types{grid-template-columns:1fr;gap:9px;padding:14px}.types-labels{font-size:.72rem}.build-state time{flex-basis:100%}.release-log{grid-template-columns:1fr}.usage-kpi{padding:13px}.usage-kpi strong{font-size:1.8rem}.usage-kpi strong em{font-size:.82rem}.usage-kpi span{font-size:.73rem}.usage-kpi small{font-size:.67rem}.usage-column>span{font-size:.65rem}}
+/* Motion is additive: the complete page is the default render. */
+@media screen and (prefers-reduced-motion: no-preference){
+  .stat strong .motion-digit-window,.usage-kpi strong .motion-digit-window{font:inherit;color:inherit;display:inline-block;vertical-align:bottom;overflow:hidden}
+  .stat strong .motion-digit,.usage-kpi strong .motion-digit{display:inline-block;font:inherit;color:inherit}
+  .stat strong,.usage-kpi strong{white-space:nowrap}
+  .motion-digit::before{content:attr(data-digit)}
+  .motion-rail{position:relative}
+  .motion-rail::after{content:"";position:absolute;left:7px;top:9px;width:2px;height:var(--rail-length,0px);
+    background:linear-gradient(#87a4e7,#2548be);transform:scaleY(var(--rail-progress,0));transform-origin:top;pointer-events:none}
+  .motion-rail li::before{z-index:1}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto!important}}
+
+@media screen and (prefers-reduced-motion: no-preference){.motion-reader{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;user-select:none}}
 </style>
 </head>
 <body>
@@ -104,12 +118,12 @@
 <section class="hero"><div class="hero-copy"><div class="eyebrow">2026.09 — 12</div><h1>门店工作台</h1><h2>Store Workbench</h2><p>我为门店编写的日常工具：交接、库存盘点、活动租赁和销售分析。</p><div class="hero-tags"><span>12 个功能领域</span><span>桌面 · 手机</span><span>本地 Web 应用</span></div><div class="build-state" aria-label="正式发布状态"><span class="state-label"><i aria-hidden="true"></i>持续开发</span><span class="state-version">v2026.12.28.6</span><time datetime="2026-12-28">最近正式发布 2026.12.28 17:02</time></div><div class="hero-actions"><a class="hero-cta" href="#gallery">查看界面 ↓</a><a class="hero-cta secondary" href="https://github.com/1258998781-arch/store-workbench-portfolio" rel="noopener noreferrer">GitHub 仓库 ↗</a></div></div><div class="hero-shot"><div class="window-chrome"><span>桌面库存看板</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><button type="button" class="hero-img zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板真实演示界面"><img src="assets/inventory-desktop.png" width="2880" height="1800" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意" fetchpriority="high"></button><small>开发版截图</small></div></section>
 <section class="stats" aria-label="已核实开发统计"><article class="stat"><span>应用源码非空行</span><strong>98,586</strong><small>504 文件</small></article><article class="stat"><span>测试代码非空行</span><strong>40,160</strong><small>269 文件</small></article><article class="stat"><span>代码提交</span><strong>243</strong><small>73 天有提交</small></article><article class="stat"><span>正式发布版本</span><strong>199</strong><small>71 天有正式发布</small></article></section>
 <p class="scope"><strong>统计口径：</strong>截至 2026.12.28。原工作台正式版，应用含前后端及打包查看器，不含测试、文档、工具和 vendor。Git 记录始于 10.02。</p>
-<section class="section" id="usage"><div class="section-head"><div><span class="kicker">01</span><h2>实际使用记录</h2></div><small>2026.11.04 — 2026.12.20</small></div><div class="usage-kpis"><article class="usage-kpi total"><span>已记录 HTTP 请求</span><strong>10,472</strong><small>页面及表单类请求</small></article><article class="usage-kpi"><span>有记录日期</span><strong>47 <em>天</em></strong><small>仅计有数据的日期</small></article><article class="usage-kpi"><span>日均请求</span><strong>223 <em>次</em></strong><small>按有记录日期计算</small></article></div><div class="usage-layout"><article class="panel usage-timeline"><div class="chart-head"><div><h3>请求量</h3><small class="usage-unit">仅汇总有记录日期</small></div><div class="chart-buttons" role="group" aria-label="记录粒度"><button type="button" class="usage-switch" data-grain="week" aria-pressed="true">按周</button><button type="button" class="usage-switch" data-grain="day" aria-pressed="false">按日</button></div></div><div id="usage-readout" class="usage-readout" aria-live="polite"></div><div class="usage-axis"><span id="usage-max"></span><span>0 起算</span></div><div class="usage-scroll"><div id="usage-plot" class="usage-plot" aria-label="HTTP请求量柱状图"></div></div><div class="usage-legend"><span><i class="observed-swatch"></i>有记录</span><span><i class="unobserved-swatch"></i>未覆盖</span><small>单日峰值 771（12/02） · 点击柱子查看</small></div></article><article class="panel usage-rank"><div class="chart-head"><h3>模块请求排行</h3></div><p class="rank-scope">按模块归类 · 全部 10,472 条 · 前 5 项</p><ol class="rank-list"><li><span class="rank-label">今日交接</span><span class="rank-count">2,812 <small>26.9%</small></span><div class="rank-track" aria-hidden="true"><i style="width:100.000%"></i></div></li><li><span class="rank-label">库存管理</span><span class="rank-count">2,073 <small>19.8%</small></span><div class="rank-track" aria-hidden="true"><i style="width:73.720%"></i></div></li><li><span class="rank-label">系统维护</span><span class="rank-count">1,833 <small>17.5%</small></span><div class="rank-track" aria-hidden="true"><i style="width:65.185%"></i></div></li><li><span class="rank-label">活动管理</span><span class="rank-count">1,225 <small>11.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:43.563%"></i></div></li><li><span class="rank-label">经营分析</span><span class="rank-count">1,011 <small>9.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:35.953%"></i></div></li></ol></article></div><article class="panel usage-types"><div class="types-title"><h3>请求类别</h3><small>访问记录分类</small></div><div class="types-inner"><div class="types-labels"><span><i class="type-page"></i>页面类 <b>7,914</b> <small>75.6%</small></span><span><i class="type-form"></i>表单类 <b>2,558</b> <small>24.4%</small></span></div><div class="types-track" aria-label="页面类请求 75.6%，表单类请求 24.4%"><i style="width:75.5730%"></i><i style="width:24.4270%"></i></div></div></article><p class="usage-scope">11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。</p></section><section class="section" id="efficiency"><div class="section-head"><div><span class="kicker">02</span><h2>日常操作用时</h2></div></div><div class="efficiency">
+<section class="section" id="usage"><div class="section-head"><div><span class="kicker">01</span><h2>实际使用记录</h2></div><small>2026.11.04 — 2026.12.20</small></div><div class="usage-kpis"><article class="usage-kpi total"><span>已记录 HTTP 请求</span><strong>10,472</strong><small>页面及表单类请求</small></article><article class="usage-kpi"><span>有记录日期</span><strong>47 <em>天</em></strong><small>仅计有数据的日期</small></article><article class="usage-kpi"><span>日均请求</span><strong>223 <em>次</em></strong><small>按有记录日期计算</small></article></div><div class="usage-layout"><article class="panel usage-timeline"><div class="chart-head"><div><h3>请求量</h3><small class="usage-unit">仅汇总有记录日期</small></div><div class="chart-buttons" role="group" aria-label="记录粒度"><button type="button" class="usage-switch" data-grain="week" aria-pressed="true">按周</button><button type="button" class="usage-switch" data-grain="day" aria-pressed="false">按日</button></div></div><div id="usage-readout" class="usage-readout" aria-live="polite"></div><noscript><p class="rank-scope">按周请求量（从 11 月 4 日起）：1,169、1,680、971、1,256、2,243、1,429、1,724 次。</p></noscript><div class="usage-axis"><span id="usage-max"></span><span>0 起算</span></div><div class="usage-scroll"><div id="usage-plot" class="usage-plot" aria-label="HTTP请求量柱状图"></div></div><div class="usage-legend"><span><i class="observed-swatch"></i>有记录</span><span><i class="unobserved-swatch"></i>未覆盖</span><small>单日峰值 771（12/02） · 点击柱子查看</small></div></article><article class="panel usage-rank"><div class="chart-head"><h3>模块请求排行</h3></div><p class="rank-scope">按模块归类 · 全部 10,472 条 · 前 5 项</p><ol class="rank-list"><li><span class="rank-label">今日交接</span><span class="rank-count">2,812 <small>26.9%</small></span><div class="rank-track" aria-hidden="true"><i style="width:100.000%"></i></div></li><li><span class="rank-label">库存管理</span><span class="rank-count">2,073 <small>19.8%</small></span><div class="rank-track" aria-hidden="true"><i style="width:73.720%"></i></div></li><li><span class="rank-label">系统维护</span><span class="rank-count">1,833 <small>17.5%</small></span><div class="rank-track" aria-hidden="true"><i style="width:65.185%"></i></div></li><li><span class="rank-label">活动管理</span><span class="rank-count">1,225 <small>11.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:43.563%"></i></div></li><li><span class="rank-label">经营分析</span><span class="rank-count">1,011 <small>9.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:35.953%"></i></div></li></ol></article></div><article class="panel usage-types"><div class="types-title"><h3>请求类别</h3><small>访问记录分类</small></div><div class="types-inner"><div class="types-labels"><span><i class="type-page"></i>页面类 <b>7,914</b> <small>75.6%</small></span><span><i class="type-form"></i>表单类 <b>2,558</b> <small>24.4%</small></span></div><div class="types-track" aria-label="页面类请求 75.6%，表单类请求 24.4%"><i style="width:75.5730%"></i><i style="width:24.4270%"></i></div></div></article><p class="usage-scope">11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。</p></section><section class="section" id="efficiency"><div class="section-head"><div><span class="kicker">02</span><h2>日常操作用时</h2></div></div><div class="efficiency">
 <article class="eff-card"><div class="kind">原用时估算</div><h3>生成并发送交接表</h3><div class="eff-time"><span class="old">约 30 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:3.33%"></i></div></div></div><p><span class="measured">单次实测 45 秒</span>（取数至邮件发出）。</p><small>按 1 分钟保守计。</small></article>
 <article class="eff-card"><div class="kind">操作耗时估算</div><h3>库存查询</h3><div class="eff-time"><span class="old">约 60 秒</span><span class="arr">→</span><span class="after">约 10 秒</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:16.67%"></i></div></div></div><p>手机、电脑查库存。</p></article>
 <article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section><section class="section" id="gallery"><div class="section-head"><div><span class="kicker">03</span><h2>界面截图</h2><p>点击图片放大</p></div><small>开发版 · 示例数据</small></div><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="lazy" decoding="async" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="lazy" decoding="async" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></section><section class="section" id="history">
 <div class="section-head"><div><span class="kicker">04</span><h2>开发记录</h2></div></div>
-<div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
+<div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><noscript><p>10、11、12 月分别提交 83、56、104 次，发布 53、50、96 个版本。</p></noscript><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
 <li><time>09.14</time><b>首封自动交接邮件</b><p>自测发出，随后供团队使用。</p></li>
 <li><time>10.02</time><b>首条正式发布记录</b><p>10 月提交 83 次，发布 53 个版本。</p></li>
 <li><time>11—12 月</time><b>新品预订上线</b><p>新增预订、提货核验、购机权益。</p></li>
@@ -157,7 +171,7 @@ function pressed(id,k){$(id).querySelectorAll('button').forEach(b=>b.setAttribut
 for(const m of modules){
  const d=document.createElement('details');d.className='module';d.dataset.group=m.g;d.dataset.search=[m.name,m.desc,...m.features].join(' ').toLowerCase();d.dataset.id=m.n;
  d.innerHTML=`<summary><div class="module-top"><span class="num">DOMAIN ${String(m.n).padStart(2,'0')}</span><span class="expand" aria-hidden="true"></span></div><h3>${clean(m.name)}</h3><p class="summary">${clean(m.desc)}</p><div class="size">${nf.format(m.lines)}<small>非空行 / ${m.files} 文件</small></div><div class="meter" aria-hidden="true"><i style="width:${m.lines/13224*100}%"></i></div></summary><div class="module-content"><ul>${m.features.map(t=>'<li>'+clean(t)+'</li>').join('')}</ul><button data-flow="${m.flow}" type="button">查看相关架构 →</button></div>`;
- d.querySelector('button').addEventListener('click',()=>{setFlow(m.flow);$('architecture').scrollIntoView({behavior:'smooth',block:'start'})});grid.append(d)
+ d.querySelector('button').addEventListener('click',()=>{setFlow(m.flow);$('architecture').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});grid.append(d)
 }
 function filter(){const q=$('search').value.trim().toLowerCase();let n=0;for(const d of grid.children){const match=(group==='all'||d.dataset.group===group)&&(!q||d.dataset.search.includes(q));d.hidden=!match;if(match)n++}$('count').textContent='显示 '+n+' / 12';$('empty').classList.toggle('show',n===0)}
 function selectGroup(g){group=g;pressed('filters',g);filter()}
@@ -182,6 +196,102 @@ function usageDays(rows){return rows.map(([iso,value],i)=>({label:iso,short:(i==
 function usageSelect(items,i){const x=items[i],target=$('usage-readout');target.replaceChildren();const label=document.createElement('span');label.textContent=x.label;const figure=document.createElement('b');figure.textContent=x.value===null?'无记录':usageFmt.format(x.value)+' 次';const detail=document.createElement('small');detail.textContent='已记录 '+x.observed+' / '+x.covered+' 天';target.append(label,figure,detail);$('usage-plot').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
 function setUsageChart(grain){const items=grain==='week'?usageWeeks(usageDaily):usageDays(usageDaily),max=Math.max(1,...items.map(x=>x.value??0)),plot=$('usage-plot'); $('usage-max').textContent='最高 '+usageFmt.format(max)+' 次';plot.classList.toggle('day',grain==='day');plot.style.gridTemplateColumns='repeat('+items.length+',minmax(0,1fr))';plot.style.minWidth=grain==='day'?'max(100%, '+(items.length*(window.innerWidth<=760?24:15))+'px)':'100%';document.querySelectorAll('.usage-switch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.grain===grain)));plot.replaceChildren(...items.map((item,i)=>{const col=document.createElement('div');col.className='usage-column';const f=document.createElement('div');f.className='usage-barframe';const b=document.createElement('button');b.type='button';b.className='usage-bar'+(item.value===null?' missing':'');const fill=document.createElement('i');fill.style.height=item.value===null?'12px':Math.max(2,item.value/max*100)+'%';b.append(fill);b.setAttribute('aria-label',item.label+'，'+(item.value===null?'无记录':item.value+' 次 HTTP 请求')+'，'+item.observed+'/'+item.covered+' 个记录日');b.title=b.getAttribute('aria-label');b.addEventListener('click',()=>usageSelect(items,i));b.addEventListener('focus',()=>usageSelect(items,i));f.append(b);const label=document.createElement('span');label.textContent=item.short;col.append(f,label);return col}));const last=Math.max(0,items.findLastIndex(x=>x.value!==null));usageSelect(items,last)}
 document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click',()=>setUsageChart(b.dataset.grain)));setUsageChart(usageDefaultGrain);
+</script>
+<script>
+/* Reveal once. A long swipe, anchor jump, or broken script never hides content. */
+(() => {
+  if (!window.matchMedia || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let stop = () => {};
+  function configure() {
+    stop();
+    stop=()=>{};
+    if (reduce.matches || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const pending = new WeakMap(), active = new Set(), ease = 'cubic-bezier(.2,.72,.2,1)';
+    const inView = new IntersectionObserver(entries => {
+      for (const {target: el, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        inView.unobserve(el);
+        const effects = pending.get(el);
+        pending.delete(el);
+        if (effects) effects();
+      }
+    }, {threshold: 0, rootMargin: '0px 0px -4% 0px'});
+    function watch(el, fn) { pending.set(el,fn); inView.observe(el); }
+    function play(el, frames, duration, delay=0) {
+      const a = el.animate(frames, {duration, delay, easing:ease, fill:'backwards'});
+      active.add(a); a.onfinish = a.oncancel = () => active.delete(a);
+    }
+    const all = (selector, fn) => document.querySelectorAll(selector).forEach(fn);
+    all('.stat,.usage-kpi', card => watch(card, () => {
+      // Lift only the published digits; no provisional numbers or live announcements.
+      const strong = card.querySelector('strong'), node = strong.firstChild;
+      if (!node || node.nodeType !== Node.TEXT_NODE) return;
+      const match = node.nodeValue.match(/^([\d,]+)(\s*)$/);
+      if (!match) return;
+      const box = document.createElement('span');
+      box.className = 'motion-digit-window'; box.setAttribute('aria-hidden','true');
+      for (const ch of match[1]) {
+        const d = document.createElement('i'); d.className='motion-digit'; d.dataset.digit=ch; box.append(d);
+      }
+      // Keep the accessible text and exact spacing intact, also during the reveal.
+      const original = node.nodeValue;
+      const label = document.createElement('span'); label.className='motion-reader'; label.textContent=match[1];
+      node.replaceWith(label,box,document.createTextNode(match[2]));
+      [...box.children].forEach((d,i) => play(d,[{transform:'translateY(.75em)',opacity:.14},{transform:'none',opacity:1}],540,i*28));
+      // Restore original DOM promptly: search, selection and copy see one real number.
+      const restore=()=>{if(!box.isConnected)return;box.nextSibling?.remove();box.remove();label.replaceWith(document.createTextNode(original));};
+      restores.add(restore); setTimeout(()=>{restore();restores.delete(restore)},850);
+    }));
+    function rise(el, distance=14, delay=0) {
+      play(el,[{transform:'translateY('+distance+'px)',opacity:.34},{transform:'none',opacity:1}],540,delay);
+    }
+    all('.gallery-card,.release-item,.timeline li', (el,i)=>watch(el,()=>rise(el,14,(i%3)*35)));
+    function revealBars(group,selector,vertical=false) {
+      watch(group,()=>{
+        const bars=[...group.querySelectorAll(selector)], step=Math.min(42,210/Math.max(1,bars.length-1));
+        bars.forEach((bar,i)=>{
+          bar.style.transformOrigin=vertical?'center bottom':'left center';
+          play(bar,[{transform:vertical?'scaleY(.08)':'scaleX(.08)'},{transform:'none'}],530,step*i);
+        });
+      });
+    }
+    all('.usage-plot',el=>revealBars(el,'.usage-bar:not(.missing) i',true));
+    all('.rank-list',el=>revealBars(el,'.rank-track i'));
+    all('.eff-bars',el=>revealBars(el,'.track i'));
+    all('#chart-body',el=>revealBars(el,'.bar:not(.missing) i'));
+    all('.heat-rows',el=>watch(el,()=>el.querySelectorAll('.heat-grid').forEach((row,i)=>{
+      play(row,[{clipPath:'inset(0 98% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],610,i*62);
+    })));
+    // The timeline spine alone follows continuous scroll; it neither captures nor delays it.
+    const rail=document.querySelector('.timeline ol'), restores=new Set();
+    let rid=0, tracking=false;
+    function updateRail() {
+      rid=0; if(!rail || !rail.lastElementChild) return;
+      const box=rail.getBoundingClientRect(), last=rail.lastElementChild.getBoundingClientRect();
+      const length=Math.max(1,last.top-box.top), p=Math.min(1,Math.max(0,(innerHeight*.67-box.top-9)/length));
+      rail.style.setProperty('--rail-length',length.toFixed(1)+'px');
+      rail.style.setProperty('--rail-progress',p.toFixed(3));
+    }
+    function tick(){if(!rid)rid=requestAnimationFrame(updateRail)}
+    function track(enabled){
+      if(tracking===enabled)return;tracking=enabled;
+      if(enabled){window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);tick()}
+      else{window.removeEventListener('scroll',tick);window.removeEventListener('resize',tick)}
+    }
+    const near = new IntersectionObserver(entries=>track(entries.some(e=>e.isIntersecting)),{rootMargin:'30% 0px'});
+    if(rail){rail.classList.add('motion-rail');near.observe(rail)}
+    stop=()=>{
+      inView.disconnect();near.disconnect();track(false);cancelAnimationFrame(rid);
+      active.forEach(a=>a.cancel());restores.forEach(fn=>fn());restores.clear();
+      if(rail){rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
+    };
+  }
+  configure();
+  if(reduce.addEventListener) reduce.addEventListener('change',configure);
+  else if(reduce.addListener) reduce.addListener(configure);
+  window.addEventListener('beforeprint',()=>stop());window.addEventListener('afterprint',configure);
+})();
 </script>
 </body>
 </html>
