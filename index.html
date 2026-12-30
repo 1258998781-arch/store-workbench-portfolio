@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="门店工作台：交接、库存盘点、活动租赁及销售分析；界面截图、开发记录、功能关系图。">
+<meta name="description" content="张容川的门店工作台：真实运营案例、脱敏界面与工程档案。">
 <title>门店工作台｜张容川 · 项目主页</title>
 <style>
 :root{--ink:#182641;--muted:#63718a;--blue:#2548cc;--light:#eaf0ff;--bg:#f3f5f9;--line:#dce3ee;--white:#fff;--green:#237657;--r:19px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","STHeiti",Arial,sans-serif;color:var(--ink);font-size:15px;line-height:1.55}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg)}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:.58rem .8rem;background:white;color:var(--ink);font-weight:650;transition:background .14s,border-color .14s}button:hover{border-color:#829bea;background:#f4f7ff}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8ca8fd;outline-offset:2px}button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}small{color:var(--muted)}.header{position:sticky;top:0;background:#fcfdfff3;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:20}.header-row{max-width:1320px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:1.03rem;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}.brand-mark{width:36px;height:36px;display:grid;place-items:center;color:#fff;background:var(--blue);border-radius:10px;font-size:21px}.links{display:flex;gap:23px;font-size:.86rem;color:var(--muted);font-weight:720;align-items:center}.links a:hover{color:var(--blue)}.pill{border:1px solid #cbd9e9;padding:5px 10px;font-size:.75rem;border-radius:99px;color:#516784;background:#f5f7fc;white-space:nowrap;font-weight:700}.main{max-width:1320px;margin:auto;padding:26px 24px 65px}
@@ -260,33 +260,287 @@
 @media(max-width:760px){.flow-tabs{display:none}.flow-select{display:block}.flow-groups{gap:18px}.flow-grid[data-kind="map"]{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-grid .flow-node{min-height:0}.flow-grid[data-kind="flow"] .flow-node:not(:last-child)::after{left:50%;right:auto;top:auto;bottom:-24px;transform:translateX(-50%);font-size:19px;content:"↓"}.flow-grid[data-kind="map"] .flow-node b{font-size:.96rem}.flow-grid[data-kind="map"] .flow-node small{font-size:.78rem}}
 @media(max-width:360px){.flow-grid[data-kind="map"]{grid-template-columns:1fr}}
 
+
+/* 2026 case-study edition. Existing visualizations retain their original components. */
+:root{--paper:#f9f8f4;--ink:#202a36;--muted:#606976;--blue:#244bc5;--line:#deded9;--white:#fff;--bg:var(--paper);--r:12px}
+html{scroll-padding-top:0}body{background:var(--paper);color:var(--ink)}
+.main{max-width:1320px;margin:0 auto;padding:24px 30px 46px}
+.header{background:#f9f8f4;backdrop-filter:none;border-bottom:1px solid #e2e0d9}
+.header-row{max-width:1320px;padding:12px 30px;gap:12px}
+.brand{display:flex;align-items:center;gap:7px;font-size:.85rem;letter-spacing:.04em;color:#252d38}
+.brand-sign{color:#535f73;font-size:.69rem;font-weight:720;letter-spacing:.05em}
+.brand-mark{background:#224bc7;width:27px;height:27px;font-size:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff}
+.links{gap:18px;font-size:.86rem;font-weight:650}
+.links .github-link{border-color:#d7dbe1;background:#fff;padding:5px 10px}
+.story-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"intro visual" "metrics metrics";align-items:center;gap:28px 35px;margin-top:36px}
+.story-intro{grid-area:intro;min-width:0;padding:7px 0 0}
+.story-eyebrow{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:750;color:#485e8e;letter-spacing:.065em}
+.story-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#247357;box-shadow:0 0 0 4px #e1eae1}
+.story-hero h1{font-size:clamp(2.8rem,5.7vw,5.65rem);font-weight:780;line-height:1.09;letter-spacing:-.075em;margin:18px 0 10px;color:#172431}
+.story-en{display:block;font-size:clamp(.91rem,1.5vw,1.23rem);font-weight:720;letter-spacing:.02em;color:var(--blue)}
+.story-deck{font-size:clamp(1.16rem,2.05vw,1.78rem);line-height:1.48;font-weight:650;letter-spacing:-.035em;max-width:510px;margin:19px 0 22px}
+.story-person{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin:0 0 5px;font-size:1.06rem;font-weight:750}
+.story-person span{font-size:.69rem;color:var(--muted);font-weight:650;letter-spacing:.05em}
+.story-role{font-size:.86rem;color:var(--muted);line-height:1.7;max-width:485px;margin:0 0 19px}
+.story-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.story-action{display:inline-flex;gap:7px;align-items:center;justify-content:center;font-size:.82rem;font-weight:740;padding:10px 15px;border-radius:7px;border:1px solid #d4d5d0;color:#293a52;background:#fff}
+.story-action.primary{background:#244bc5;border-color:#244bc5;color:white}
+.story-action:hover{text-decoration:none;border-color:#244bc5;color:var(--blue)}
+.story-action.primary:hover{color:#fff;background:#1e3d99}
+.story-action:focus-visible,.story-zoom:focus-visible,.case-detail>summary:focus-visible,.archive-group>summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.story-visual{grid-area:visual;position:relative;min-width:0;background:#e9edf3;border-radius:16px;border:1px solid #dfe4e8;isolation:isolate;padding:28px 25px 34px}
+.story-visual::before{content:"";position:absolute;inset:11% 8%;background:linear-gradient(150deg,#dce4f1,#eef0ef);border-radius:17px;z-index:-1}
+.visual-kicker{display:flex;justify-content:space-between;align-items:center;color:#58697c;font-size:.68rem;font-weight:750;letter-spacing:.04em;margin:0 0 13px}
+.story-visual-pc{width:92%;background:white;border-radius:9px;border:1px solid #cbd4e1;box-shadow:0 18px 28px #233d6625;overflow:hidden}
+.story-windowline{font-size:.66rem;color:#768093;font-weight:650;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:#f7f8fa;border-bottom:1px solid #e5e8ed}
+.story-windowline i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#bfc7d3;box-shadow:9px 0 #c6cdd7,18px 0 #c6cdd7;margin-right:19px}
+.story-zoom{position:relative;padding:0;display:block;width:100%;background:none;border:0;border-radius:0;color:inherit;overflow:hidden;cursor:zoom-in;line-height:1}
+.story-zoom img{display:block;width:100%;height:auto;object-fit:contain}
+.story-zoom:hover{background:none}
+.story-zoom:focus-visible{outline-offset:-3px}
+.story-visual-phone{position:absolute;bottom:17px;right:13px;width:20%;filter:drop-shadow(0 9px 17px #172d4d33);z-index:1}
+.story-visual-phone .story-zoom{overflow:visible;border-radius:18px}
+.story-visual-phone img{width:100%;height:auto;object-fit:contain}
+.visual-caption{font-size:.72rem;color:#52657d;margin:13px 0 0;max-width:78%;line-height:1.5}
+.story-metrics{grid-area:metrics;display:grid;grid-template-columns:1fr 1fr 1.08fr;border-top:1px solid #d6d7d2;border-bottom:1px solid #d6d7d2;gap:0}
+.story-metric{display:flex;flex-direction:column;justify-content:flex-start;padding:17px 20px 17px 0;min-width:0}
+.story-metric+.story-metric{border-left:1px solid #d6d7d2;padding-left:24px}
+.story-metric .metric-label{font-size:.74rem;color:#596b88;font-weight:710}
+.story-metric strong{color:#173b9c;font-size:clamp(1.75rem,3.65vw,3.15rem);font-variant-numeric:tabular-nums;line-height:1.18;letter-spacing:-.06em;margin:4px 0;white-space:nowrap}
+.story-metric strong em{font-style:normal;font-size:.5em;font-weight:720;letter-spacing:-.025em}
+.story-metric small{font-size:.75rem;color:#5d6574;line-height:1.5}
+.story-metric a{color:#244bc5;font-weight:650}
+.story-context{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:34px;align-items:start;margin:70px 0 0;padding-bottom:30px;border-bottom:1px solid #dfe0dc}
+.story-context h2,.story-section-title h2,.archive-intro h2{font-size:clamp(1.75rem,3.6vw,3rem);line-height:1.17;letter-spacing:-.055em;color:#202a36;margin:7px 0 0}
+.story-overline{display:block;color:#254bc5;font-size:.76rem;letter-spacing:.055em;font-weight:750}
+.story-context p{font-size:clamp(.95rem,1.7vw,1.17rem);line-height:1.85;color:#43505f;margin:2px 0 8px}
+.story-context-note{font-size:.8rem!important;color:#647384!important}
+.story-section{scroll-margin-top:80px;margin-top:63px}
+.story-section-title{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:24px}
+.story-section-title small{font-size:.78rem;color:var(--muted)}
+.story-case{padding:26px 0 35px;border-top:1px solid #d9dcd8;scroll-margin-top:74px;min-width:0}
+.story-case+.story-case{margin-top:12px}
+.case-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:25px;align-items:end;margin-bottom:20px}
+.case-head h3{font-size:clamp(1.6rem,3vw,2.55rem);font-weight:760;line-height:1.3;letter-spacing:-.045em;color:#1d2b39;margin:6px 0}
+.case-head p{font-size:.91rem;line-height:1.7;color:var(--muted);margin:0;max-width:650px}
+.case-result{border-left:2px solid #244bc5;padding:3px 0 3px 15px;justify-self:end;max-width:320px;min-width:0}
+.case-result span{display:block;color:#465d96;font-size:.75rem;font-weight:700}
+.case-result strong{font-size:clamp(1.6rem,3vw,2.35rem);display:block;color:#1e3c92;font-weight:780;letter-spacing:-.055em;line-height:1.24;margin:2px 0;font-variant-numeric:tabular-nums}
+.case-result small{display:block;color:var(--muted);font-size:.76rem;line-height:1.5}
+.case-grid{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,.65fr);gap:26px;align-items:start}
+.case-grid.reverse{grid-template-columns:minmax(0,.70fr) minmax(0,1.30fr)}
+.case-grid.reverse .case-image{grid-column:2;grid-row:1}
+.case-grid.reverse .case-decisions{grid-column:1;grid-row:1}
+.case-image,.case-phone-composite{min-width:0;margin:0}
+.case-screen{background:#ecefef;border:1px solid #dcdedb;border-radius:12px;padding:13px}
+.case-screen .story-zoom{border:1px solid #d9dedf;border-radius:6px;background:white}
+.case-caption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:.72rem;color:#626d79;line-height:1.4;margin:9px 0 0}
+.case-caption b{font-size:.82rem;color:#303e4d;font-weight:710}
+.case-decisions{display:grid;gap:13px;min-width:0;padding:6px 0}
+.case-decisions h4{font-size:.91rem;color:#294a9d;margin:0;font-weight:750}
+.case-decisions dl{margin:0}
+.case-decisions dt{font-weight:750;font-size:.91rem;color:#293747;margin:0 0 3px}
+.case-decisions dd{font-size:.84rem;line-height:1.65;margin:0 0 14px;color:#586476}
+.case-decisions dd:last-child{margin-bottom:0}
+.case-decisions .method-example{font-size:.87em}
+.case-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:19px 0 0;padding:0}
+.case-flow li{position:relative;background:#eeefec;border:1px solid #e1e2dd;border-radius:8px;padding:9px 10px 10px;min-width:0;color:#22384f;font-size:.83rem;font-weight:730;line-height:1.45}
+.case-flow li span{display:block;color:#647791;font-size:.68rem;font-variant-numeric:tabular-nums;margin-bottom:3px;font-weight:710}
+.case-flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:45%;font-size:.82rem;color:#516eaa}
+.case-detail{margin-top:12px;border-top:1px solid #dfe0dc;padding:11px 0 0;color:var(--muted)}
+.case-detail summary{cursor:pointer;color:#26469a;font-weight:710;font-size:.82rem}
+.case-detail p{font-size:.83rem;line-height:1.7;margin:8px 0 0;color:#4f5d71}
+.case-device-pair{padding:15px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.25fr);gap:11px;align-items:center;background:#edf0f1;border:1px solid #dee4e7;border-radius:13px}
+.case-device-pair .device-pc{background:white;border:1px solid #d6dfe8;border-radius:7px;overflow:hidden;box-shadow:0 8px 20px #29466d12}
+.case-device-pair .device-phone{filter:drop-shadow(0 8px 13px #2235482b);overflow:visible}
+.case-device-pair .device-phone .story-zoom{overflow:visible}
+.case-wide-images{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case-evidence-pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0 0}
+.model-proof{border-top:2px solid #244bc5;padding:10px 0 0;min-width:0}
+.model-proof span{font-size:.75rem;color:#526991;font-weight:740}
+.model-proof strong{font-size:clamp(1.4rem,2.75vw,2.25rem);color:#173b9c;letter-spacing:-.045em;display:block;font-variant-numeric:tabular-nums;line-height:1.3;margin:3px 0}
+.model-proof p{color:#4f5d71;font-size:.81rem;line-height:1.7;margin:0}
+.works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 23px}
+.work-tile{min-width:0;margin:0}
+.work-tile .case-screen{padding:10px;border-radius:10px}
+.work-caption{display:flex;flex-direction:column;gap:2px;line-height:1.5;color:var(--muted);padding-top:9px;font-size:.82rem}
+.work-caption b{font-size:1rem;color:#2a3848;line-height:1.35}
+.work-caption span{color:#4d669b;font-size:.73rem;font-weight:700}
+.gallery-index{margin-top:24px;border-top:1px solid #d9dcd8;padding:13px 0}
+.gallery-index>summary{font-size:.89rem;cursor:pointer;color:#244bc5;font-weight:740}
+.gallery-index .gallery{margin-top:15px}
+.archive-intro{padding:0 0 23px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:20px;border-bottom:1px solid #d6d7d2}
+.archive-intro p{max-width:540px;color:#606976;line-height:1.7;font-size:.88rem;margin:0}
+.archive-list{display:grid;gap:11px;margin:20px 0 0}
+.archive-group{border:1px solid #dadbd5;background:#fff;border-radius:11px;overflow:hidden;min-width:0}
+.archive-group>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;cursor:pointer;padding:17px 20px;list-style:none;outline-offset:-4px}
+.archive-group>summary::-webkit-details-marker{display:none}
+.archive-summary-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 13px;min-width:0}
+.archive-summary-main b{font-size:1.1rem;color:#263445;font-weight:780}
+.archive-summary-main span{font-size:.8rem;color:#61708a}
+.archive-group>summary .archive-chevron{font-size:.83rem;font-weight:760;color:#244bc5}
+.archive-group>summary .archive-chevron::before{content:"展开 ＋"}
+.archive-group[open]>summary .archive-chevron::before{content:"收起 −"}
+.archive-group[open]>summary{border-bottom:1px solid #e3e4df}
+.archive-content{padding:5px 20px 22px;min-width:0;background:#fbfbf8}
+.archive-content>.section{margin-top:24px;scroll-margin-top:85px}
+.archive-content .section-head .kicker{font-size:.71rem}
+.archive-content .section h2{font-size:clamp(1.32rem,2.4vw,1.75rem)}
+.archive-quick{display:flex;flex-wrap:wrap;gap:7px 12px;padding:11px 0;color:#254bc5;font-size:.8rem;font-weight:650}
+.archive-quick a:hover{text-decoration:underline}
+.archive-figure{margin:12px 0 0;width:100%;max-width:850px}
+.archive-figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #dcded8}
+.archive-figure figcaption{color:var(--muted);font-size:.74rem;margin-top:6px}
+.story-boundary{margin-top:25px;border-top:1px solid #d7d8d2;padding:18px 0 0;color:#657081;font-size:.8rem;line-height:1.65}
+.story-footer{border-top:1px solid #d7d8d2;padding:19px 0;margin-top:28px}
+.story-footer strong{font-weight:770;color:#2b3949}
+.story-footer span,.story-footer a{font-size:.8rem;color:#606d80}
+@media(max-width:1040px){.main{padding:18px 22px 40px}.header-row{padding:11px 22px}.story-hero{gap:20px}.story-visual{padding:20px 17px 27px}.story-metric{padding-right:14px}.story-metric+.story-metric{padding-left:16px}.case-grid,.case-grid.reverse{gap:20px}.story-hero h1{font-size:clamp(2.6rem,5.7vw,4.5rem)}}
+@media(max-width:760px){
+.main{padding:14px 13px 34px}.header-row{padding:9px 13px}.brand-sign{display:none}.brand{letter-spacing:0;font-size:.89rem}.brand-mark{width:25px;height:25px;border-radius:6px}.links{gap:11px;font-size:.76rem}.links a:first-child{display:inline}.links .github-link{display:none}
+.story-hero{grid-template-columns:1fr;grid-template-areas:"intro" "metrics" "visual";gap:17px;margin-top:15px}.story-intro{padding:0 0 0}.story-hero h1{font-size:clamp(2.6rem,10vw,3.55rem);margin:9px 0 5px}.story-eyebrow{font-size:.69rem}.story-en{font-size:.9rem}.story-deck{font-size:1.2rem;margin:12px 0 15px}.story-person{font-size:.97rem;margin-bottom:4px}.story-role{font-size:.81rem;margin-bottom:12px;line-height:1.6}.story-actions{gap:7px}.story-action{padding:8px 11px;font-size:.76rem}
+.story-metric{padding:11px 7px 11px 0}.story-metric+.story-metric{padding-left:8px}.story-metric .metric-label{font-size:.67rem;line-height:1.35}.story-metric strong{font-size:clamp(1.18rem,5.5vw,2.0rem);margin:5px 0;letter-spacing:-.055em}.story-metric strong em{font-size:.56em}.story-metric small{font-size:.65rem;line-height:1.43}.story-metric strong span.metric-arrow{font-size:.8em}
+.story-visual{padding:14px 12px 22px;border-radius:12px}.story-visual-phone{right:10px;bottom:13px;width:23%}.visual-caption{font-size:.67rem;margin-top:9px;max-width:74%}.visual-kicker{font-size:.65rem;margin-bottom:9px}.story-windowline{padding:5px 7px;font-size:.62rem}
+.story-context{grid-template-columns:1fr;gap:10px;margin-top:42px;padding-bottom:22px}.story-context p{font-size:.91rem;line-height:1.68}.story-context-note{font-size:.75rem!important}
+.story-section{margin-top:42px;scroll-margin-top:65px}.story-section-title{margin-bottom:15px;align-items:start;flex-direction:column;gap:5px}.story-section-title small{font-size:.74rem}
+.story-case{padding:20px 0 24px;scroll-margin-top:66px}.story-case+.story-case{margin-top:6px}.case-head{grid-template-columns:1fr;gap:12px;margin-bottom:13px}.case-head h3{font-size:1.6rem;margin:5px 0}.case-head p{font-size:.86rem}.case-result{justify-self:start;max-width:none;padding-left:11px}.case-result strong{font-size:1.75rem}
+.case-grid,.case-grid.reverse{grid-template-columns:1fr;gap:12px}.case-grid.reverse .case-image,.case-grid.reverse .case-decisions{grid-column:auto;grid-row:auto}.case-grid.reverse .case-image{order:0}.case-grid.reverse .case-decisions{order:1}
+.case-screen{padding:8px}.case-decisions{gap:8px;padding:1px 0}.case-decisions dd{font-size:.82rem;margin-bottom:10px}.case-decisions dt{font-size:.88rem}.case-flow{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.case-flow li{font-size:.78rem}.case-flow li::after{display:none}
+.case-device-pair{grid-template-columns:minmax(0,1fr) minmax(0,.26fr);padding:9px;gap:6px}.case-caption{font-size:.70rem;margin-top:6px;flex-wrap:wrap;gap:3px}
+.case-wide-images{grid-template-columns:1fr;gap:14px}.case-evidence-pair{grid-template-columns:1fr;gap:12px;margin-top:14px}.model-proof strong{font-size:1.7rem}.model-proof p{font-size:.8rem}
+.works-grid{grid-template-columns:1fr;gap:15px}.work-tile .case-screen{padding:7px}
+.archive-intro{grid-template-columns:1fr;gap:9px;padding-bottom:16px}.archive-list{margin-top:14px}.archive-group>summary{padding:13px 12px;gap:4px}.archive-summary-main{gap:4px 9px}.archive-summary-main b{font-size:.98rem}.archive-summary-main span{font-size:.73rem}.archive-group>summary .archive-chevron{font-size:.72rem}.archive-content{padding:3px 10px 16px}.archive-content>.section{scroll-margin-top:66px}.archive-content .section-head small{font-size:.72rem}
+.story-boundary{font-size:.76rem;margin-top:19px}.story-footer{padding-top:14px}
+}
+@media(max-width:360px){.main{padding-inline:11px}.header-row{padding-inline:11px}.links{gap:8px}.story-hero h1{font-size:2.58rem}.story-metric strong{font-size:1.22rem}.story-metric .metric-label{font-size:.65rem}.story-metric small{font-size:.62rem}.story-metric+.story-metric{padding-left:6px}.story-visual{padding-inline:9px}.case-device-pair{grid-template-columns:1fr .25fr}}
+@media(prefers-reduced-motion:reduce){.story-hero *,.story-case *{animation:none!important;transition:none!important}}
+
+.case-phone-proof{max-width:540px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.case-phone-proof .case-screen{padding:10px;display:flex;justify-content:center;align-items:center}.case-phone-proof .story-zoom{width:min(100%,220px);border:0;background:transparent}.case-phone-proof .story-zoom img{height:auto;max-width:100%;border-radius:10px}.sales-visual{margin-top:17px}
+@media(max-width:760px){.case-device-pair{grid-template-columns:1fr;gap:12px;padding:10px}.case-device-pair .device-phone{width:min(52%,174px);justify-self:center}.case-phone-proof{grid-template-columns:1fr 1fr;gap:8px}.case-phone-proof .story-zoom{max-width:154px}.case-phone-proof .case-screen{padding:6px}.desktop-break{display:none}}
+
+@media(max-width:760px){.links a[href="#gallery"]{display:inline}.story-visual-phone{filter:none}.story-metric strong{font-size:clamp(1.18rem,5.5vw,2rem)}}
+
 </style>
 </head>
 <body>
-<header class="header"><div class="header-row"><div class="brand"><span class="brand-mark" aria-hidden="true">▦</span>ZHANG RONGCHUAN / Store Workbench</div><nav class="links" aria-label="页面导航"><a href="#releases">版本</a><a href="#usage">使用</a><a href="#principles">原理</a><a href="#gallery">界面</a><a href="#modules">功能</a><a href="#history">历程</a><a href="#architecture">架构</a><a class="github-link" href="https://github.com/1258998781-arch/store-workbench-portfolio" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<header class="header"><div class="header-row"><a class="brand" href="#overview" aria-label="返回项目概览"><span class="brand-mark" aria-hidden="true">▦</span>张容川 <span class="brand-sign">ZHANG RONGCHUAN</span></a><nav class="links" aria-label="作品集导航"><a href="#principles">案例</a><a href="#gallery">界面</a><a href="#engineering">工程档案</a><a class="github-link" href="https://github.com/1258998781-arch/store-workbench-portfolio#readme">GitHub ↗</a></nav></div></header>
 <main class="main" id="overview">
-<section class="hero"><div class="hero-copy"><div class="eyebrow">2026.09 — 12</div><h1>门店工作台</h1><h2>Store Workbench</h2><p>我为门店编写的日常工具：交接、库存盘点、活动租赁和销售分析。</p><div class="hero-tags"><span>12 个功能领域</span><span>桌面 · 手机</span><span>本地 Web 应用</span></div><div class="build-state" aria-label="正式发布状态"><span class="state-label"><i aria-hidden="true"></i>持续开发</span><span class="state-version">v2026.12.28.6</span><time datetime="2026-12-28">最近正式发布 2026.12.28 17:02</time></div><div class="hero-actions"><a class="hero-cta" href="#gallery">查看界面 ↓</a><a class="hero-cta secondary" href="#principles">工作原理 ↓</a><a class="hero-cta secondary" href="https://github.com/1258998781-arch/store-workbench-portfolio" rel="noopener noreferrer">GitHub 仓库 ↗</a></div></div><div class="hero-shot"><div class="window-chrome"><span>桌面库存看板</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div><button type="button" class="hero-img zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板真实演示界面"><img src="assets/inventory-desktop.png" width="2880" height="1800" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意" fetchpriority="high"></button><small>开发版截图</small></div></section>
-<section class="stats" aria-label="已核实开发统计"><article class="stat"><span>应用源码非空行</span><strong>98,586</strong><small>504 文件</small></article><article class="stat"><span>测试代码非空行</span><strong>40,160</strong><small>269 文件</small></article><article class="stat"><span>代码提交</span><strong>243</strong><small>73 天有提交</small></article><article class="stat"><span>正式发布版本</span><strong>199</strong><small>71 天有正式发布</small></article></section>
-<p class="scope"><strong>统计口径：</strong>截至 2026.12.28。原工作台正式版，应用含前后端及打包查看器，不含测试、文档、工具和 vendor。Git 记录始于 10.02。</p>
+
+<section class="story-hero" aria-label="门店工作台项目介绍">
+ <div class="story-intro hero-copy">
+  <div class="story-eyebrow"><span class="story-dot" aria-hidden="true"></span>2026.09 — 12 · 稳定运行百日</div>
+  <h1>门店工作台</h1><span class="story-en">Store Workbench</span>
+  <p class="story-deck">把一线重复工作，<br>变成每天使用的工具。</p>
+  <div class="story-person">张容川 <span>ZHANG RONGCHUAN</span></div>
+  <p class="story-role">摄影专业背景 · 一线门店运营<br>需求梳理、界面设计、AI 协作实现及验收；在门店本地持续迭代。</p>
+  <div class="story-actions"><a class="story-action primary" href="#principles">核心案例 ↓</a><a class="story-action" href="#gallery">界面选页</a><a class="story-action" href="https://github.com/1258998781-arch/store-workbench-portfolio#readme" rel="noopener noreferrer">GitHub ↗</a></div>
+ </div>
+ <div class="story-visual">
+  <div class="visual-kicker"><span>DESKTOP + MOBILE</span><span>实际界面 · 演示数据</span></div>
+  <div class="story-visual-pc"><div class="story-windowline"><span>今日交接 / 桌面端</span><i aria-hidden="true"></i></div><button type="button" class="story-zoom zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img src="assets/handover.png" width="1440" height="900" alt="门店工作台今日交接真实界面，经营数值为演示数据" loading="eager" decoding="sync" fetchpriority="high"></button></div>
+  <div class="story-visual-phone"><button type="button" class="story-zoom zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存树" aria-label="放大手机库存树"><img src="assets/inventory-mobile.png" width="1340" height="2750" alt="iPhone 外框内为真实库存树界面，示例数据" loading="eager" decoding="sync" fetchpriority="high"></button></div>
+  <p class="visual-caption">电脑完成交班，手机在接待现场查库存。</p>
+ </div>
+ <div class="story-metrics" aria-label="实际运营成果">
+  <div class="story-metric"><span class="metric-label">自动交接</span><strong>45 <em>秒</em></strong><small>ERP 取数至发出邮件<br>12.20 单次实测</small></div>
+  <div class="story-metric"><span class="metric-label">库存检索</span><strong>60<span class="metric-arrow">→</span>10 <em>秒</em></strong><small>现场查货<br>原/新流程用时估算</small></div>
+  <div class="story-metric"><span class="metric-label">使用记录</span><strong>10,472</strong><small>47 个记录日 · HTTP 请求<br>11.04—12.20<br><a href="#usage">查看口径</a></small></div>
+ </div>
+</section>
+<section class="story-context" aria-labelledby="context-title"><div><span class="story-overline">PROJECT / 01</span><h2 id="context-title">一线发生的问题</h2></div><div><p>闭店需要在多个后台取数、填交接表；接待时要快速确认机型、套机和颜色；活动筹备还需要估计到场人数。</p><p>我先从交接表和库存查询入手，保留原有 Excel 与操作习惯，再把活动、租赁、预订和经营分析接进工作台。12 月 22 日，项目稳定运行满 100 天。</p><p class="story-context-note">以下三个案例均来自实际项目，界面中的顾客、经营金额与订单为示例数据或已隐去。</p></div></section>
+
+<section class="story-section" id="principles">
+ <div class="story-section-title"><div><span class="story-overline">SELECTED CASES / 01—03</span><h2>三个核心案例</h2></div><small>真实场景 · 设计决策 · 实际证据</small></div>
+ <article class="story-case" id="principle-handover">
+  <div class="case-head"><div><span class="story-overline">01 / 交接报表自动化</span><h3>把闭店前的取数和填表<br class="desktop-break">连成一个流程</h3><p>以前要从多个后台重复整理营业数据，再填入固定 Excel 交接表。问题不是表格本身，而是每晚重复的取数和搬运。</p></div><div class="case-result"><span>交接完整流程</span><strong>约 30 → 1 分钟</strong><small>2026.12.20 单次实测 45 秒（ERP 取数至邮件发出）；日常对比为估算。</small></div></div>
+  <div class="case-grid">
+   <figure class="case-image"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img src="assets/handover.png" width="1440" height="900" alt="今日交接真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="case-caption"><b>今日交接</b><span>桌面端，演示数据 · 点击放大</span></figcaption></figure>
+   <div class="case-decisions"><h4>我的设计取舍</h4><dl><dt>01 保留原交接模板</dt><dd>自动栏位刷新，人工记录不被覆盖；同事不用重新学习表格。</dd><dt>02 让等待重叠</dt><dd>库存报表转入后台后立即查询销售，不等下载结束再发起下一步。</dd><dt>03 发出之前核对</dt><dd>校验营业日、来源与完整性，区分真实零值和缺失；保持预览与邮件附件一致。</dd></dl></div>
+  </div>
+  <ol class="case-flow"><li><span>01</span>并行取得报表</li><li><span>02</span>核对经营记录</li><li><span>03</span>按营业日填 Excel</li><li><span>04</span>预览后发送邮件</li></ol>
+  <details class="case-detail"><summary>报表自动化的业务边界</summary><p>交接表按营业日读取销售、客流、活动和排班，周/月报则读取共享历史数据。发送前保留人工核对，真实销售为零不能和数据缺失混用。</p></details>
+ </article>
+ <article class="story-case" id="principle-inventory">
+  <div class="case-head"><div><span class="story-overline">02 / 库存与盘点</span><h3>站在顾客面前就能找货</h3><p>顾客通常只报机型、颜色或套机。把完整商品名交给系统匹配，而不是要求同事记住 ERP 编码。</p></div><div class="case-result"><span>现场库存查询</span><strong>约 60 → 10 秒</strong><small>业务操作用时估算，不是接口响应或扫码性能测试。</small></div></div>
+  <div class="case-grid reverse">
+   <figure class="case-image"><div class="case-device-pair"><div class="device-pc"><button type="button" class="story-zoom zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img src="assets/inventory-desktop.png" width="2880" height="1800" alt="桌面库存看板真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><div class="device-phone"><button type="button" class="story-zoom zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存树" aria-label="放大手机库存树"><img src="assets/inventory-mobile.png" width="1340" height="2750" alt="手机库存树真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div></div><figcaption class="case-caption"><b>库存看板与手机库存树</b><span>同一库存快照 · 示例数据 · 点击放大</span></figcaption></figure>
+   <div class="case-decisions"><h4>我的设计取舍</h4><dl><dt>01 电脑看全局，手机逐层找</dt><dd>机型 → 单机身或套机 → 颜色，缩小候选范围。</dd><dt>02 模糊匹配，不误识别</dt><dd><code class="method-example">xt5</code> 可匹配 X-T5，不把 X-T50 当成同款。归一名称并按快照建索引。</dd><dt>03 盘点与库存数量分开</dt><dd>连续扫码形成核对记录；有异常留给人工复核，不直接改账面数。</dd></dl></div>
+  </div>
+  <ol class="case-flow"><li><span>01</span>读取库存快照</li><li><span>02</span>名称归一及索引</li><li><span>03</span>树形或按词匹配</li><li><span>04</span>查询可用量</li></ol>
+  <details class="case-detail"><summary>检索、扫码与货位的独立规则</summary><p>规则式模糊检索，非语义搜索。自由文本搜索不显示精确货位；完整选择机型、配置、颜色并核对权限后查看。货位绑定 SKU，与批号盘点和库存数量独立。</p><div class="case-wide-images case-phone-proof"><figure class="case-image"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img src="assets/stocktake.png" width="1340" height="2750" alt="盘点任务进度真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="case-caption"><b>盘点任务进度</b><span>iPhone 界面，演示数据 · 点击放大</span></figcaption></figure><figure class="case-image"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img src="assets/stocktake-scan.png" width="1340" height="2750" alt="连续扫码识别真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="case-caption"><b>连续扫码识别</b><span>iPhone 界面，模拟条码输入 · 点击放大</span></figcaption></figure></div></details>
+ </article>
+ <article class="story-case" id="principle-activity">
+  <div class="case-head"><div><span class="story-overline">03 / 经营预测</span><h3>让预测服务于门店准备</h3><p>报名不等于到场，销售也有日型和短期波动。把不同业务分开建模，再用历史误差比较候选方案。</p></div><div class="case-result"><span>活动到场预测 · 平均绝对误差</span><strong>5.64 人</strong><small>2026.12.02 回看 36 场；最后一次事前预测，对照人工确认总到场。</small></div></div>
+  <div class="case-grid">
+   <figure class="case-image"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/activities.png" data-title="活动报名预测看板" aria-label="放大活动报名预测看板"><img src="assets/activities.png" width="1440" height="900" alt="活动报名预测看板真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="case-caption"><b>活动报名预测看板</b><span>桌面端，演示数据 · 点击放大</span></figcaption></figure>
+   <div class="case-decisions"><h4>活动预测 · 经验模型 V1.1</h4><dl><dt>01 参考同类型报名曲线</dt><dd>基础课、讲座、外拍分别采用历史曲线；离开场近时增加当前报名的权重。</dd><dt>02 到场范围</dt><dd>历史到场比、现场到场估计和降雨修正，辅助座位筹备。</dd><dt>03 留存事前快照</dt><dd>提前 4–7 天 MAE 7.71 人（35 场）；提前 1 天 6.37 人（35 场）。MAE 为平均绝对误差，不是准确率。</dd></dl></div>
+  </div>
+  <ol class="case-flow"><li><span>01</span>同类历史曲线</li><li><span>02</span>动态调整权重</li><li><span>03</span>修正到场估计</li><li><span>04</span>最终报名/到场范围</li></ol>
+  <div id="principle-sales" class="case-evidence-pair">
+   <div class="model-proof"><span>销售预测 · 正式版周预测规则</span><strong>54.2% / 65.0%</strong><p>11.23—12.20 四个完整周：近四周指数加权基线 WAPE 54.2%，日历和短期回归候选 65.0%，保留基线。</p></div>
+   <div class="model-proof"><span>7 天销售额 WAPE · Mac 离线实验</span><strong>25.11% → 21.67%</strong><p>2026.07.01—11.23，146 个逐日预测起点，预测随后 7 天（窗口重叠）。原日历模型与 TimesFM 3.0 销售序列实验对照，未确认门店启用。</p></div>
+  </div>
+  <div class="case-grid sales-visual" style="margin-top:17px"><figure class="case-image"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/sales-forecast.png" data-title="销售预测及历史回放" aria-label="放大销售预测及历史回放"><img src="assets/sales-forecast.png" width="1440" height="900" alt="销售预测及历史回放真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="case-caption"><b>销售预测及历史回放</b><span>真实界面，完全合成数据 · 点击放大</span></figcaption></figure><div class="case-decisions"><h4>销售预测 · 逐日回放</h4><dl><dt>已发生销售 / 剩余日期预测</dt><dd>按回放日期区分实际值与未来估计；观察月初预测及后续修正。图中数据仅演示功能。</dd><dt>时间验证</dt><dd>历史加权基线、贝叶斯日历先验及短期回归候选，未达到升级门槛便保留当前组合。</dd></dl></div></div>
+  <details class="case-detail"><summary>活动模型对照、销售预测原理与局限</summary><p>12.02 提前 1 天同场配对（34 场）：经验模型 MAE 6.53 人、当前报名×历史到场比 7.95 人、TimesFM 3.0 实验 9.02 人。活动当天冻结前一日快照，不用实时签到倒推；缺少快照不补造。</p><p>传统周预测以近四周销售额做指数加权基线，候选采用贝叶斯日历先验和短期回归。前 8 周选权重，随后 4 周独立检验；月内回放仅预测剩余日期。WAPE 是绝对误差之和除以实际销售额绝对值之和，非准确率；离线实验中事后划分的销售下滑子集（30 个起点）WAPE 52.09%，不同实验样本不可直接横比。</p></details>
+ </article>
+</section>
+
+<section class="story-section" id="gallery"><div class="story-section-title"><div><span class="story-overline">PRODUCT IN USE</span><h2>更多现场界面</h2></div><small>真实界面 · 示例数据 · 可点击放大</small></div>
+ <div class="works-grid">
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/poster-desktop.webp" data-title="年度参与海报" aria-label="放大年度参与海报"><img src="assets/poster-desktop.webp" width="1440" height="900" alt="年度参与海报真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>顾客服务</span><b>年度参与海报</b>从参与活动与租赁片段生成封面和年度足迹。</figcaption></figure>
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/roster-month.png" data-title="排班月历" aria-label="放大排班月历"><img src="assets/roster-month.png" width="1440" height="900" alt="排班月历真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>班次协作</span><b>排班月历</b>同一排班数据查看全月、个人班次和当日交接。</figcaption></figure>
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img src="assets/rental-print.png" width="1440" height="900" alt="租赁单打印真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>现场表单</span><b>租赁单打印</b>订单信息自动填入预印表单，核对后套印。</figcaption></figure>
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img src="assets/operations.png" width="1440" height="900" alt="运营总览真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>经营看板</span><b>运营总览</b>集中查看待办、活动、客流和异常提醒。</figcaption></figure>
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/benefits.png" data-title="购机权益" aria-label="放大购机权益"><img src="assets/benefits.png" width="1440" height="900" alt="购机权益真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>新品预订及现场购机</span><b>购机权益</b>活动及租赁额度、余额和订单扣减记录。</figcaption></figure>
+  <figure class="work-tile"><div class="case-screen"><button type="button" class="story-zoom zoom-shot" data-img="assets/roster-personal.png" data-title="个人排班" aria-label="放大个人排班"><img src="assets/roster-personal.png" width="1440" height="900" alt="个人排班真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button></div><figcaption class="work-caption"><span>班次协作</span><b>个人排班</b>个人视角查看早班、晚班和休息日。</figcaption></figure>
+ </div>
+ <details class="gallery-index"><summary>完整界面索引 · 打开桌面与手机端截图</summary><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="eager" decoding="async" fetchpriority="low" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></details>
+</section>
+
+<section class="story-section" id="engineering">
+ <div class="archive-intro"><div><span class="story-overline">EVIDENCE &amp; ENGINEERING</span><h2>证据与工程档案</h2></div><p>真实使用数据、版本迭代与代码架构。按需展开查看完整记录和计算口径。</p></div>
+ <div class="archive-list">
+  <details class="archive-group" id="archive-usage">
+   <summary><span class="archive-summary-main"><b>使用与效率</b><span>10,472 次请求 · 47 个记录日</span></span><span class="archive-chevron" aria-hidden="true"></span></summary>
+   <div class="archive-content"><div class="archive-quick"><a href="#usage">请求量及排行</a><a href="#efficiency">日常操作用时</a></div><section class="section" id="usage"><div class="section-head"><div><span class="kicker">运营证据</span><h2>实际使用记录</h2></div><small>2026.11.04 — 2026.12.20</small></div><div class="usage-kpis"><article class="usage-kpi total"><span>已记录 HTTP 请求</span><strong>10,472</strong><small>页面及表单类请求</small></article><article class="usage-kpi"><span>有记录日期</span><strong>47 <em>天</em></strong><small>仅计有数据的日期</small></article><article class="usage-kpi"><span>日均请求</span><strong>223 <em>次</em></strong><small>按有记录日期计算</small></article></div><div class="usage-layout"><article class="panel usage-timeline"><div class="chart-head"><div><h3>请求量</h3><small class="usage-unit">仅汇总有记录日期</small></div><div class="chart-buttons" role="group" aria-label="记录粒度"><button type="button" class="usage-switch" data-grain="week" aria-pressed="true">按周</button><button type="button" class="usage-switch" data-grain="day" aria-pressed="false">按日</button></div></div><div id="usage-readout" class="usage-readout" aria-live="polite"></div><noscript><p class="rank-scope">按周请求量（从 11 月 4 日起）：1,169、1,680、971、1,256、2,243、1,429、1,724 次。</p></noscript><div class="usage-axis"><span id="usage-max"></span><span>0 起算</span></div><div class="usage-scroll"><div id="usage-plot" class="usage-plot" aria-label="HTTP请求量柱状图"></div></div><div class="usage-legend"><span><i class="observed-swatch"></i>有记录</span><span><i class="unobserved-swatch"></i>未覆盖</span><small>单日峰值 771（12/02） · 点击柱子查看</small></div></article><article class="panel usage-rank"><div class="chart-head"><h3>模块请求排行</h3></div><p class="rank-scope">按模块归类 · 全部 10,472 条 · 前 5 项</p><ol class="rank-list"><li><span class="rank-label">今日交接</span><span class="rank-count">2,812 <small>26.9%</small></span><div class="rank-track" aria-hidden="true"><i style="width:100.000%"></i></div></li><li><span class="rank-label">库存管理</span><span class="rank-count">2,073 <small>19.8%</small></span><div class="rank-track" aria-hidden="true"><i style="width:73.720%"></i></div></li><li><span class="rank-label">系统维护</span><span class="rank-count">1,833 <small>17.5%</small></span><div class="rank-track" aria-hidden="true"><i style="width:65.185%"></i></div></li><li><span class="rank-label">活动管理</span><span class="rank-count">1,225 <small>11.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:43.563%"></i></div></li><li><span class="rank-label">经营分析</span><span class="rank-count">1,011 <small>9.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:35.953%"></i></div></li></ol></article></div><article class="panel usage-types"><div class="types-title"><h3>请求类别</h3><small>访问记录分类</small></div><div class="types-inner"><div class="types-labels"><span><i class="type-page"></i>页面类 <b>7,914</b> <small>75.6%</small></span><span><i class="type-form"></i>表单类 <b>2,558</b> <small>24.4%</small></span></div><div class="types-track" aria-label="页面类请求 75.6%，表单类请求 24.4%"><i style="width:75.5730%"></i><i style="width:24.4270%"></i></div></div></article><p class="usage-scope">11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。</p></section><section class="section" id="efficiency"><div class="section-head"><div><span class="kicker">效率对比</span><h2>日常操作用时</h2></div></div><div class="efficiency">
+<article class="eff-card"><div class="kind">原用时估算</div><h3>生成并发送交接表</h3><div class="eff-time"><span class="old">约 30 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:3.33%"></i></div></div></div><p><span class="measured">单次实测 45 秒</span>（取数至邮件发出）。</p><small>按 1 分钟保守计。</small></article>
+<article class="eff-card"><div class="kind">操作耗时估算</div><h3>库存查询</h3><div class="eff-time"><span class="old">约 60 秒</span><span class="arr">→</span><span class="after">约 10 秒</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:16.67%"></i></div></div></div><p>手机、电脑查库存。</p></article>
+<article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section></div>
+  </details>
+  <details class="archive-group" id="archive-development">
+   <summary><span class="archive-summary-main"><b>开发与发布记录</b><span>200 个正式版本 · 244 个 Git 提交（截至 12.29）</span></span><span class="archive-chevron" aria-hidden="true"></span></summary>
+   <div class="archive-content"><div class="archive-quick"><a href="#history">开发历程与提交热力图</a><a href="#releases">全部版本更新时间线</a></div><section class="stats" aria-label="已核实开发统计"><article class="stat"><span>应用源码非空行</span><strong>98,586</strong><small>504 文件</small></article><article class="stat"><span>测试代码非空行</span><strong>40,160</strong><small>269 文件</small></article><article class="stat"><span>Git 提交</span><strong>244</strong><small>74 天有提交 · 12.29 正式标签</small></article><article class="stat"><span>正式发布版本</span><strong>200</strong><small>72 天有正式发布</small></article></section>
+<p class="scope"><strong>统计口径：</strong>应用与测试代码统计截至 2026.12.28 正式版；应用含前后端及打包查看器，不含测试、文档、工具和 vendor。Git 提交数以 12.29 正式标签可达历史计数，记录始于 10.02；正式发布数截至 12.29。</p>
+<figure class="archive-figure"><button type="button" class="story-zoom zoom-shot" data-img="assets/release-calendar.png" data-title="正式版本发布日历" aria-label="放大正式版本发布日历"><img src="assets/release-calendar.png" width="1200" height="500" alt="正式版本发布日历真实界面，演示数据" loading="eager" decoding="async" fetchpriority="low"></button><figcaption>正式发布 200 个 · 72 个发布日期；灰格不代表没有开发。</figcaption></figure><section class="section" id="history">
+<div class="section-head"><div><span class="kicker">开发记录 · 统计</span><h2>开发记录</h2></div></div>
+<div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><noscript><p>10、11、12 月分别提交 83、56、105 次，发布 53、50、97 个版本。</p></noscript><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
+<li><time>09.14</time><b>首封自动交接邮件</b><p>自测发出，随后供团队使用。</p></li>
+<li><time>10.02</time><b>首条正式发布记录</b><p>10 月提交 83 次，发布 53 个版本。</p></li>
+<li><time>11—12 月</time><b>新品预订上线</b><p>新增预订、提货核验、购机权益。</p></li>
+<li><time>12.22</time><b>稳定运行百日</b></li>
+<li><time>12.28</time><b>应用源码 9.86 万行</b><p>12.28 代码快照 · 4.02 万测试行。</p></li><li><time>12.29</time><b>200 个正式版本</b><p>244 个 Git 提交（正式标签可达历史）。</p></li></ol></article></div>
+</section>
 <section class="section releases-section" id="releases" aria-label="正式版本更新">
-<div class="section-head releases-head"><div><span class="kicker">01</span><h2>版本更新时间线</h2></div><small>2026.10.02 — 12.28 · 北京时间</small></div>
+<div class="section-head releases-head"><div><span class="kicker">开发记录 · 正式发布</span><h2>版本更新时间线</h2></div><small>2026.10.02 — 12.29 · 北京时间</small></div>
 <div class="releases-overview">
- <div class="release-total"><strong>199</strong><span>个正式版本</span></div>
+ <div class="release-total"><strong>200</strong><span>个正式版本</span></div>
  <nav class="release-month-links" aria-label="按月查看版本">
-  <a href="#release-month-12" data-release-month><span>12 月</span><b>96</b></a>
+  <a href="#release-month-12" data-release-month><span>12 月</span><b>97</b></a>
   <a href="#release-month-11" data-release-month><span>11 月</span><b>50</b></a>
   <a href="#release-month-10" data-release-month><span>10 月</span><b>53</b></a>
  </nav>
 </div>
-<div class="release-latest"><h3>近期发布</h3><ol class="release-series" aria-label="正式发布记录"><li class="release-event release-featured" data-version="v2026.12.28.6"><time datetime="2026-12-28T17:02:34+08:00" class="release-date"><span>12.28</span><small>17:02</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.6</span><span class="release-new">最新</span></div><b class="release-name">购机权益导入、报表并行导出</b></div></li>
+<div class="release-latest"><h3>近期发布</h3><ol class="release-series" aria-label="正式发布记录"><li class="release-event release-featured release-compact" data-version="v2026.12.29.1"><time datetime="2026-12-29T14:22+08:00" class="release-date"><span>12.29</span><small>14:22</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.29.1</span><span class="release-new">最新</span></div></div></li>
+<li class="release-event" data-version="v2026.12.28.6"><time datetime="2026-12-28T17:02:34+08:00" class="release-date"><span>12.28</span><small>17:02</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.6</span></div><b class="release-name">购机权益导入、报表并行导出</b></div></li>
 <li class="release-event" data-version="v2026.12.28.5"><time datetime="2026-12-28T15:01:02+08:00" class="release-date"><span>12.28</span><small>15:01</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.5</span></div><b class="release-name">报表导出的标签页焦点恢复</b></div></li>
 <li class="release-event" data-version="v2026.12.28.4"><time datetime="2026-12-28T12:51:52+08:00" class="release-date"><span>12.28</span><small>12:51</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.4</span></div><b class="release-name">活动报名与实时导出进度</b></div></li>
 <li class="release-event" data-version="v2026.12.28.3"><time datetime="2026-12-28T12:18:53+08:00" class="release-date"><span>12.28</span><small>12:18</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.3</span></div><b class="release-name">购机权益活动核销</b></div></li>
 <li class="release-event" data-version="v2026.12.28.2"><time datetime="2026-12-28T11:47:53+08:00" class="release-date"><span>12.28</span><small>11:47</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.2</span></div><b class="release-name">签到引导牌动态效果</b></div></li>
-<li class="release-event" data-version="v2026.12.28.1"><time datetime="2026-12-28T11:01:29+08:00" class="release-date"><span>12.28</span><small>11:01</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.1</span></div><b class="release-name">教室签到引导牌</b></div></li></ol></div>
-<div class="release-history-head"><h3>全部发版记录</h3><button type="button" id="release-toggle-all" hidden>展开全部 199 个版本</button></div>
+</ol></div>
+<div class="release-history-head"><h3>全部发版记录</h3><button type="button" id="release-toggle-all" hidden>展开全部 200 个版本</button></div>
 <div class="release-history">
-<details class="release-month" id="release-month-12"><summary><span class="release-month-name">2026.12</span><span class="release-month-meta">96 个版本 · 已展示最近 6 个</span><span class="release-expand-label" aria-hidden="true"><span class="release-show">展开 90 个</span><span class="release-hide">收起</span><span class="release-chevron"></span></span></summary><ol class="release-series" aria-label="正式发布记录"><li class="release-event" data-version="v2026.12.27.4"><time datetime="2026-12-27T23:38:38+08:00" class="release-date"><span>12.27</span><small>23:38</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.27.4</span></div><b class="release-name">签到牌兼容性、交互与轻量更新</b></div></li>
+<details class="release-month" id="release-month-12"><summary><span class="release-month-name">2026.12</span><span class="release-month-meta">97 个版本 · 已展示最近 6 个</span><span class="release-expand-label" aria-hidden="true"><span class="release-show">展开 91 个</span><span class="release-hide">收起</span><span class="release-chevron"></span></span></summary><ol class="release-series" aria-label="正式发布记录"><li class="release-event" data-version="v2026.12.28.1"><time datetime="2026-12-28T11:01:29+08:00" class="release-date"><span>12.28</span><small>11:01</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.28.1</span></div><b class="release-name">教室签到引导牌</b></div></li>
+<li class="release-event" data-version="v2026.12.27.4"><time datetime="2026-12-27T23:38:38+08:00" class="release-date"><span>12.27</span><small>23:38</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.27.4</span></div><b class="release-name">签到牌兼容性、交互与轻量更新</b></div></li>
 <li class="release-event" data-version="v2026.12.27.3"><time datetime="2026-12-27T15:22:00+08:00" class="release-date"><span>12.27</span><small>15:22</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.27.3</span></div><b class="release-name">签到牌平板性能优化</b></div></li>
 <li class="release-event" data-version="v2026.12.27.2"><time datetime="2026-12-27T14:00:43+08:00" class="release-date"><span>12.27</span><small>14:00</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.27.2</span></div><b class="release-name">签到牌、权限分组与交互优化</b></div></li>
 <li class="release-event" data-version="v2026.12.27.1"><time datetime="2026-12-27T08:54:07+08:00" class="release-date"><span>12.27</span><small>08:54</small></time><div class="release-entry"><div class="release-version"><span>v2026.12.27.1</span></div><b class="release-name">活动参与卡片、权限与运行监控</b></div></li>
@@ -477,83 +731,14 @@
 <li class="release-event release-compact" data-version="v2026.10.03.2"><time datetime="2026-10-03T10:34:24+08:00" class="release-date"><span>10.03</span><small>10:34</small></time><div class="release-entry"><div class="release-version"><span>v2026.10.03.2</span></div></div></li>
 <li class="release-event release-compact" data-version="v2026.10.03.1"><time datetime="2026-10-03T09:22:19+08:00" class="release-date"><span>10.03</span><small>09:22</small></time><div class="release-entry"><div class="release-version"><span>v2026.10.03.1</span></div></div></li>
 <li class="release-event release-compact" data-version="v2026.10.02.3"><time datetime="2026-10-02T23:22:12+08:00" class="release-date"><span>10.02</span><small>23:22</small></time><div class="release-entry"><div class="release-version"><span>v2026.10.02.3</span></div></div></li></ol></details></div><p class="release-archive-note">仅正式发布；部分早期记录仅有版本号。</p></section>
-<section class="section" id="usage"><div class="section-head"><div><span class="kicker">02</span><h2>实际使用记录</h2></div><small>2026.11.04 — 2026.12.20</small></div><div class="usage-kpis"><article class="usage-kpi total"><span>已记录 HTTP 请求</span><strong>10,472</strong><small>页面及表单类请求</small></article><article class="usage-kpi"><span>有记录日期</span><strong>47 <em>天</em></strong><small>仅计有数据的日期</small></article><article class="usage-kpi"><span>日均请求</span><strong>223 <em>次</em></strong><small>按有记录日期计算</small></article></div><div class="usage-layout"><article class="panel usage-timeline"><div class="chart-head"><div><h3>请求量</h3><small class="usage-unit">仅汇总有记录日期</small></div><div class="chart-buttons" role="group" aria-label="记录粒度"><button type="button" class="usage-switch" data-grain="week" aria-pressed="true">按周</button><button type="button" class="usage-switch" data-grain="day" aria-pressed="false">按日</button></div></div><div id="usage-readout" class="usage-readout" aria-live="polite"></div><noscript><p class="rank-scope">按周请求量（从 11 月 4 日起）：1,169、1,680、971、1,256、2,243、1,429、1,724 次。</p></noscript><div class="usage-axis"><span id="usage-max"></span><span>0 起算</span></div><div class="usage-scroll"><div id="usage-plot" class="usage-plot" aria-label="HTTP请求量柱状图"></div></div><div class="usage-legend"><span><i class="observed-swatch"></i>有记录</span><span><i class="unobserved-swatch"></i>未覆盖</span><small>单日峰值 771（12/02） · 点击柱子查看</small></div></article><article class="panel usage-rank"><div class="chart-head"><h3>模块请求排行</h3></div><p class="rank-scope">按模块归类 · 全部 10,472 条 · 前 5 项</p><ol class="rank-list"><li><span class="rank-label">今日交接</span><span class="rank-count">2,812 <small>26.9%</small></span><div class="rank-track" aria-hidden="true"><i style="width:100.000%"></i></div></li><li><span class="rank-label">库存管理</span><span class="rank-count">2,073 <small>19.8%</small></span><div class="rank-track" aria-hidden="true"><i style="width:73.720%"></i></div></li><li><span class="rank-label">系统维护</span><span class="rank-count">1,833 <small>17.5%</small></span><div class="rank-track" aria-hidden="true"><i style="width:65.185%"></i></div></li><li><span class="rank-label">活动管理</span><span class="rank-count">1,225 <small>11.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:43.563%"></i></div></li><li><span class="rank-label">经营分析</span><span class="rank-count">1,011 <small>9.7%</small></span><div class="rank-track" aria-hidden="true"><i style="width:35.953%"></i></div></li></ol></article></div><article class="panel usage-types"><div class="types-title"><h3>请求类别</h3><small>访问记录分类</small></div><div class="types-inner"><div class="types-labels"><span><i class="type-page"></i>页面类 <b>7,914</b> <small>75.6%</small></span><span><i class="type-form"></i>表单类 <b>2,558</b> <small>24.4%</small></span></div><div class="types-track" aria-label="页面类请求 75.6%，表单类请求 24.4%"><i style="width:75.5730%"></i><i style="width:24.4270%"></i></div></div></article><p class="usage-scope">11/04–12/20 合并访问统计，只含已记录页面及部分表单请求；12/20 截至 21:57（非整日）。非全量HTTP流量，也非访客人数、订单数或实际操作次数；未覆盖日期不补零。</p></section><section class="section" id="efficiency"><div class="section-head"><div><span class="kicker">03</span><h2>日常操作用时</h2></div></div><div class="efficiency">
-<article class="eff-card"><div class="kind">原用时估算</div><h3>生成并发送交接表</h3><div class="eff-time"><span class="old">约 30 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:3.33%"></i></div></div></div><p><span class="measured">单次实测 45 秒</span>（取数至邮件发出）。</p><small>按 1 分钟保守计。</small></article>
-<article class="eff-card"><div class="kind">操作耗时估算</div><h3>库存查询</h3><div class="eff-time"><span class="old">约 60 秒</span><span class="arr">→</span><span class="after">约 10 秒</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:16.67%"></i></div></div></div><p>手机、电脑查库存。</p></article>
-<article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section><section class="section" id="principles">
- <div class="section-head"><div><span class="kicker">04</span><h2>工作原理</h2></div></div>
- <div class="method-stack">
-<article class="method-card" id="principle-inventory">
-  <div class="method-top">
-   <div><span class="method-label">01 · 库存检索</span><h3>库存树与模糊匹配</h3><p>顾客只报机型和颜色，也能快速找货，不必知道 ERP 商品全名。</p></div>
-   <div class="method-evidence"><span>现场查库存 · 操作用时估算</span><strong>60 秒 → 10 秒</strong><small>非搜索接口测速。</small></div>
-  </div>
-  <ol class="method-flow" aria-label="库存查询步骤">
-    <li><span>01</span><b>库存快照</b><small>同步最新记录。</small></li>
-    <li><span>02</span><b>名称归一</b><small>大小写、全半角、标点。</small></li>
-    <li><span>03</span><b>树形 / 搜索</b><small>按机型、配置、颜色筛选或按词匹配。</small></li>
-    <li><span>04</span><b>返回可用量</b><small>完整配置且有权限时可查货位。</small></li>
-  </ol>
-  <div class="method-body"><p><code class="method-example">xt5</code> 匹配 X-T5，不误匹配 X-T50。快照首次检索建本地索引，后续按词匹配。</p></div>
-  <details class="method-detail"><summary>匹配与货位规则</summary><p>规则式模糊检索，非语义搜索或拼写纠错。自由搜索不显示精确货位；完整选择机型、配置、颜色后按权限查询。货位绑定 SKU，独立于盘点及库存数量。</p></details>
-</article>
-<article class="method-card" id="principle-activity">
-  <div class="method-top">
-   <div><span class="method-label">02 · 活动预测</span><h3>报名与到场预测</h3><p>开场前估计到场范围，提前安排座位和器材。</p></div>
-   <div class="method-evidence"><span>经验模型 V1.1 · 到场 MAE</span><strong>5.64 人</strong><small>12.02 回看 36 场，最后一次事前预测对照人工确认总到场。</small></div>
-  </div>
-  <ol class="method-flow" aria-label="活动预测步骤">
-    <li><span>01</span><b>同类历史</b><small>基础课、讲座、外拍的报名曲线。</small></li>
-    <li><span>02</span><b>动态权重</b><small>早期偏重历史，临近偏重当前报名。</small></li>
-    <li><span>03</span><b>估计到场</b><small>历史到场比、现场到场估计、降雨。</small></li>
-    <li><span>04</span><b>预测范围</b><small>最终报名及到场。</small></li>
-  </ol>
-  <div class="method-body"><p>提前 4–7 天：<strong>7.71 人</strong>（35 场）；提前 1 天：6.37 人（35 场）。MAE 为平均绝对误差，非准确率。</p></div>
-  <details class="method-detail"><summary>模型对照 · 误差口径</summary><p>12.02 同场配对、提前 1 天（34 场）：经验模型 6.53 人，当前报名 × 历史到场比 7.95 人，TimesFM 3.0 实验 9.02 人（均为到场 MAE）。V1.1 当天冻结前一日快照，不用实时签到倒推；缺少快照不补造。</p></details>
-</article>
-<article class="method-card" id="principle-sales">
-  <div class="method-top">
-   <div><span class="method-label">03 · 销售预测</span><h3>销售预测与回测</h3><p>适应星期规律与销售波动，候选模型先过时间顺序检验。</p></div>
-   <div class="method-evidence"><span>7 天销售额 WAPE · Mac 离线实验</span><strong>25.11% → 21.67%</strong><small>原日历模型 → TimesFM 3.0。</small></div>
-  </div>
-  <ol class="method-flow" aria-label="销售预测流程">
-    <li><span>01</span><b>历史销售</b><small>仅用时点前已完成数据。</small></li>
-    <li><span>02</span><b>基线</b><small>近四周销售额指数加权。</small></li>
-    <li><span>03</span><b>候选</b><small>贝叶斯日历先验与短期回归。</small></li>
-    <li><span>04</span><b>时间验证</b><small>独立检验，未达升级门槛保留当前组合。</small></li>
-  </ol>
-  <div class="method-body"><p>2026.07.01—11.23，146 个逐日预测起点，预测随后 7 天合计（窗口重叠）。TimesFM 仅用历史销售序列，未确认门店启用。WAPE = 绝对误差之和 ÷ 实际销售额绝对值之和；不是准确率。</p></div>
-  <details class="method-detail"><summary>独立周回测与局限</summary><p>传统周预测前 8 周选权重；11.23—12.20 后 4 周，基线 WAPE 54.2%，候选 65.0%，保留基线。TimesFM 离线实验的事后销售下滑子集（30 个起点）WAPE 52.09%。两组样本口径不同；月内回放仅预测剩余日期。</p></details>
-</article>
-<article class="method-card" id="principle-handover">
-  <div class="method-top">
-   <div><span class="method-label">04 · 自动交接</span><h3>交接报表自动化</h3><p>沿用门店原有表格，减少多后台复制粘贴。</p></div>
-   <div class="method-evidence"><span>ERP 取数至邮件发出 · 单次实测</span><strong>45 秒</strong><small>2026.12.20；日常对比保守按 1 分钟。</small></div>
-  </div>
-  <ol class="method-flow" aria-label="交接表生成流程">
-    <li><span>01</span><b>并行取数</b><small>库存转后台即查询销售。</small></li>
-    <li><span>02</span><b>核对结果</b><small>两份报表均返回。</small></li>
-    <li><span>03</span><b>按日填表</b><small>销售、客流、报名、排班。</small></li>
-    <li><span>04</span><b>确认发送</b><small>核对预览与邮件附件。</small></li>
-  </ol>
-  <div class="method-body"><p>Excel 只刷新自动栏位，保留手动记录。</p></div>
-</article>
- </div>
-</section>
-
-<section class="section" id="gallery"><div class="section-head"><div><span class="kicker">05</span><h2>界面截图</h2><p>点击图片放大</p></div><small>开发版 · 示例数据</small></div><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="eager" decoding="async" fetchpriority="low" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></section><section class="section" id="history">
-<div class="section-head"><div><span class="kicker">06</span><h2>开发记录</h2></div></div>
-<div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><noscript><p>10、11、12 月分别提交 83、56、104 次，发布 53、50、96 个版本。</p></noscript><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
-<li><time>09.14</time><b>首封自动交接邮件</b><p>自测发出，随后供团队使用。</p></li>
-<li><time>10.02</time><b>首条正式发布记录</b><p>10 月提交 83 次，发布 53 个版本。</p></li>
-<li><time>11—12 月</time><b>新品预订上线</b><p>新增预订、提货核验、购机权益。</p></li>
-<li><time>12.22</time><b>稳定运行百日</b></li>
-<li><time>12.28</time><b>应用源码 9.86 万行</b><p>243 次提交 · 199 次发布 · 4.02 万测试行。</p></li></ol></article></div>
-</section>
-<section class="section" id="modules"><div class="section-head"><div><span class="kicker">07</span><h2>12 个功能模块</h2><p>选择分组或模块，展开查看专属架构</p></div><small>12.28 源码分类统计 · 共 98,586 行（应用）</small></div>
+</div>
+  </details>
+  <details class="archive-group" id="archive-architecture">
+   <summary><span class="archive-summary-main"><b>代码架构与数据关系</b><span>12 个模块 · 13 张逻辑及数据关系视图</span></span><span class="archive-chevron" aria-hidden="true"></span></summary>
+   <div class="archive-content"><div class="archive-quick"><a href="#modules">源码分类和功能模块</a><a href="#architecture">代码架构与数据关系</a></div><section class="section" id="modules"><div class="section-head"><div><span class="kicker">工程档案 · 源码归类</span><h2>12 个功能模块</h2><p>选择分组或模块，展开查看专属架构</p></div><small>12.28 源码分类统计 · 共 98,586 行（应用）</small></div>
 <div class="controls"><label class="search">⌕ <input id="search" type="search" placeholder="搜索功能或模块" aria-label="搜索功能或模块"></label><div class="filters" id="filters" role="group" aria-label="功能筛选"></div><button id="expand" type="button">展开全部</button><button id="collapse" type="button">收起全部</button><output class="count" id="count" aria-live="polite"></output></div><div class="modules" id="module-grid"></div><div class="empty" id="empty" role="status">未找到匹配模块。</div>
-</section>
-<section class="section" id="architecture"><div class="section-head"><div><span class="kicker">08</span><h2>代码架构与数据关系</h2><p>选择具体模块，查看其数据来源、处理过程、记录与输出</p></div></div>
+<noscript><p>功能模块：交接报表、销售分析、库存盘点、货位导航、活动课堂、顾客档案、设备租赁、新品预订、客流分析、排班协作、样片展示、平台维护。启用 JavaScript 可按模块筛选并查看具体数据关系。</p></noscript></section>
+<section class="section" id="architecture"><div class="section-head"><div><span class="kicker">工程档案 · 数据关系</span><h2>代码架构与数据关系</h2><p>选择具体模块，查看其数据来源、处理过程、记录与输出</p></div></div>
 <div class="flow-panel">
  <nav class="flow-tabs" id="flow-tabs" aria-label="选择模块架构"></nav>
  <div class="flow-select"><label for="flow-picker">选择模块架构</label><select id="flow-picker" aria-controls="flow-view"></select></div>
@@ -565,9 +750,14 @@
   <div class="boundary">每张图对应上方同名模块。箭头仅代表图内的概念数据流，不是逐函数调用链；并列结构与关联链接不表示直接依赖。12.28 源码归类统计与架构示意是不同口径。</div>
  </div>
 </div>
+<noscript><p>数据接入、校验、业务记录、各领域处理与终端输出按职责组织；库存查询、盘点、货位为独立流程。销售、客流、活动及排班供交接和周期报告读取。平台权限、备份与版本管理横跨各功能。启用 JavaScript 可查看每个模块的独立流程。</p></noscript></section>
+</div>
+  </details>
+ </div>
+ <p class="story-boundary"><b>技术栈：</b>Python、HTML、CSS、JavaScript，本地 Web 应用。<br><b>公开展示边界：</b>界面取自工作台，顾客、订单、经营数值为演示或已隐去；公开访问记录仅为匿名汇总。原业务源码、配置及内部数据库不公开。</p>
 </section>
-<section class="section" aria-label="公开展示边界"><div class="privacy"><article><h3>技术栈</h3><p>Python、HTML、CSS、JavaScript。</p></article><article><h3>截图及源码</h3><p>截图为开发版，保留公开型号和活动名称；人员、订单及经营数值为示例或已隐去。仓库不含原系统源码、配置、真实身份或经营明细；使用记录仅公开匿名汇总。</p></article></div></section>
-<footer><span>ZHANG RONGCHUAN / Store Workbench</span><span>2026 · <a class="foot-link" href="https://github.com/1258998781-arch/store-workbench-portfolio" rel="noopener noreferrer">GitHub 仓库 ↗</a></span></footer>
+<footer class="story-footer"><div><strong>张容川 / ZHANG RONGCHUAN</strong><br><span>Store Workbench · 2026</span></div><a href="https://github.com/1258998781-arch/store-workbench-portfolio#readme" rel="noopener noreferrer">GitHub 项目主页 ↗</a></footer>
+
 </main><dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-head"><strong id="lightbox-title">界面放大</strong><button id="close-lightbox" type="button">关闭 ×</button></div><img id="zoom-image" alt=""><p>真实界面 · 示例数据</p></dialog>
 <script>
 'use strict';
@@ -811,11 +1001,11 @@ makeControl('flow-tabs',flowChoices,setFlow,'overview');
 $('flow-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-controls','flow-view'));
 setFlow('overview');
 
-const releaseData={commit:[['9月',null],['10月',83],['11月',56],['12月',104]],release:[['9月',null],['10月',53],['11月',50],['12月',96]]};
+const releaseData={commit:[['9月',null],['10月',83],['11月',56],['12月',105]],release:[['9月',null],['10月',53],['11月',50],['12月',97]]};
 function setChart(type){document.querySelectorAll('.chart-switch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.chart===type)));$('chart-title').textContent='2026 年秋冬 · '+(type==='commit'?'提交量':'发布量');const data=releaseData[type],max=Math.max(...data.map(a=>a[1]||0));$('chart-body').replaceChildren(...data.map(([mo,v])=>{const d=document.createElement('div');d.className='monthrow';d.innerHTML='<span>'+mo+'</span><div class="bar '+(v===null?'missing':'')+'">'+(v===null?'':'<i style="width:'+v/max*100+'%"></i>')+'</div><output>'+ (v===null?'未覆盖':v)+'</output>';return d}))}
 document.querySelectorAll('.chart-switch').forEach(b=>b.addEventListener('click',()=>setChart(b.dataset.chart)));setChart('commit');
 
-const days=[['10月',[0,3,12,3,2,10,2,0,1,0,0,1,3,3,2,3,3,0,2,0,4,3,2,0,3,1,2,2,1,6,9]],['11月',[7,1,1,1,1,1,1,2,0,4,2,3,2,7,2,0,1,0,1,0,3,0,4,0,1,1,4,2,3,1]],['12月',[1,9,7,4,6,1,4,0,0,6,1,3,3,2,1,1,8,12,6,7,5,1,3,1,0,2,4,6]]]; const heatColors=['#e9eef7','#d1defc','#96b0f4','#507ad9','#1b3d99']; $('heat-rows').replaceChildren(...days.map(([month,values])=>{const r=document.createElement('div');r.className='heat-row'; const l=document.createElement('span');l.textContent=month;const grid=document.createElement('div');grid.className='heat-grid'; grid.setAttribute('aria-label',month+'每日提交量: '+values.join('、'));grid.setAttribute('role','img');for(let i=0;i<31;i++){const b=document.createElement('i'); if(i>=values.length){b.className='blank';b.setAttribute('aria-hidden','true')}else{const n=values[i];b.style.setProperty('--heat',heatColors[n===0?0:n<=2?1:n<=5?2:n<=8?3:4]);b.title=month+(i+1)+'日：'+n+' 次提交';b.setAttribute('aria-hidden','true')}grid.append(b)}r.append(l,grid);return r}));
+const days=[['10月',[0,3,12,3,2,10,2,0,1,0,0,1,3,3,2,3,3,0,2,0,4,3,2,0,3,1,2,2,1,6,9]],['11月',[7,1,1,1,1,1,1,2,0,4,2,3,2,7,2,0,1,0,1,0,3,0,4,0,1,1,4,2,3,1]],['12月',[1,9,7,4,6,1,4,0,0,6,1,3,3,2,1,1,8,12,6,7,5,1,3,1,0,2,4,6,1]]]; const heatColors=['#e9eef7','#d1defc','#96b0f4','#507ad9','#1b3d99']; $('heat-rows').replaceChildren(...days.map(([month,values])=>{const r=document.createElement('div');r.className='heat-row'; const l=document.createElement('span');l.textContent=month;const grid=document.createElement('div');grid.className='heat-grid'; grid.setAttribute('aria-label',month+'每日提交量: '+values.join('、'));grid.setAttribute('role','img');for(let i=0;i<31;i++){const b=document.createElement('i'); if(i>=values.length){b.className='blank';b.setAttribute('aria-hidden','true')}else{const n=values[i];b.style.setProperty('--heat',heatColors[n===0?0:n<=2?1:n<=5?2:n<=8?3:4]);b.title=month+(i+1)+'日：'+n+' 次提交';b.setAttribute('aria-hidden','true')}grid.append(b)}r.append(l,grid);return r}));
 const lb=$('lightbox');document.querySelectorAll('.zoom-shot').forEach(b=>b.addEventListener('click',()=>{const img=$('zoom-image');img.src=b.dataset.img;img.alt=b.dataset.title;$('lightbox-title').textContent=b.dataset.title;lb.showModal()}));$('close-lightbox').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
 const usageDaily=[["2026-11-04",192],["2026-11-05",253],["2026-11-06",193],["2026-11-07",196],["2026-11-08",335],["2026-11-09",88],["2026-11-10",107],["2026-11-11",163],["2026-11-12",349],["2026-11-13",523],["2026-11-14",276],["2026-11-15",174],["2026-11-16",166],["2026-11-17",151],["2026-11-18",81],["2026-11-19",152],["2026-11-20",190],["2026-11-21",155],["2026-11-22",76],["2026-11-23",345],["2026-11-24",48],["2026-11-25",40],["2026-11-26",207],["2026-11-27",270],["2026-11-28",163],["2026-11-29",183],["2026-11-30",48],["2026-12-01",135],["2026-12-02",771],["2026-12-03",374],["2026-12-04",349],["2026-12-05",346],["2026-12-06",220],["2026-12-07",267],["2026-12-08",189],["2026-12-09",72],["2026-12-10",287],["2026-12-11",208],["2026-12-12",180],["2026-12-13",226],["2026-12-14",117],["2026-12-15",61],["2026-12-16",53],["2026-12-17",407],["2026-12-18",577],["2026-12-19",324],["2026-12-20",185]],usageDefaultGrain='week';
@@ -837,7 +1027,7 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
   function configure(){
     cleanup();
     if(reduced.matches||!motion.matches||wasPrinted)return;
-    const chartGroups=new Map(),active=new Set(),titles=new Set(),animations=new Set();
+    const chartGroups=new Map(),active=new Set(),titles=new Set(),animations=new Set(),activated=new WeakSet();
     let frame=0,lastFrame=0,observer,titleObserver;
     function restored(state){
       const {el,transform,origin}=state;
@@ -898,9 +1088,11 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
       }
     },{threshold:0});
     function bars(el,selector,axis='x'){
-      if(!el)return;
+      if(!el||activated.has(el)||el.parentElement?.closest('.archive-group:not([open])'))return;
       const r=el.getBoundingClientRect();
-      if(r.bottom<=0 || r.top<innerHeight*.58 || !r.width)return;
+      if(!r.width)return;
+      activated.add(el);
+      if(r.bottom<=0 || r.top<innerHeight*.58)return;
       const fills=[...el.querySelectorAll(selector)].map(f=>({el:f,transform:f.style.transform,origin:f.style.transformOrigin,fraction:(parseFloat(f.style.width)||100)/100}));
       if(!fills.length)return;
       for(const f of fills)f.el.style.transformOrigin=axis==='y'?'center bottom':'left center';
@@ -908,30 +1100,43 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
       chartGroups.set(el,g);draw(g,0);observer.observe(el)
     }
     const each=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
-    each('.usage-plot',el=>bars(el,'.usage-bar:not(.missing) i','y'));
-    each('.rank-list',el=>bars(el,'.rank-track i'));
-    each('.eff-bars',el=>bars(el,'.track i'));
-    each('#chart-body',el=>bars(el,'.bar:not(.missing) i'));
-    each('.types-track',el=>bars(el,'i','stack'));
-    each('.module',el=>bars(el,'.meter i'));
-    // Top-to-bottom timeline accent, with its actual labels already visible.
+    function activateBars(root=document){
+      const scoped=(q,fn)=>root.querySelectorAll(q).forEach(fn);
+      scoped('.usage-plot',el=>bars(el,'.usage-bar:not(.missing) i','y'));
+      scoped('.rank-list',el=>bars(el,'.rank-track i'));
+      scoped('.eff-bars',el=>bars(el,'.track i'));
+      scoped('#chart-body',el=>bars(el,'.bar:not(.missing) i'));
+      scoped('.types-track',el=>bars(el,'i','stack'));
+      scoped('.module',el=>bars(el,'.meter i'));
+    }
     const rail=document.querySelector('.timeline ol');
-    if(rail&&rail.lastElementChild){
-      rail.classList.add('motion-rail');
-      const sizeRail=()=>{
-        const b=rail.getBoundingClientRect(),l=rail.lastElementChild.getBoundingClientRect();
-        rail.style.setProperty('--rail-length',Math.max(1,l.top-b.top).toFixed(1)+'px')
-      };
+    let railActivated=false;
+    function sizeRail(){
+      if(!rail||!rail.lastElementChild||rail.closest('.archive-group:not([open])')||!rail.getBoundingClientRect().width)return;
+      const b=rail.getBoundingClientRect(),l=rail.lastElementChild.getBoundingClientRect();
+      rail.style.setProperty('--rail-length',Math.max(1,l.top-b.top).toFixed(1)+'px')
+    }
+    function activateRail(){
+      if(!rail||!rail.lastElementChild||rail.closest('.archive-group:not([open])')||!rail.getBoundingClientRect().width)return;
       sizeRail();
+      if(railActivated)return;
+      railActivated=true;rail.classList.add('motion-rail');
       const r=rail.getBoundingClientRect();
       if(r.bottom<=0||r.top<innerHeight*.58)rail.style.setProperty('--rail-progress','1');
       else{
         const g={el:rail,fills:[],axis:'y',goal:0,progress:0,start:null,rail:true};
         chartGroups.set(rail,g);draw(g,0);observer.observe(rail)
       }
-      window.addEventListener('resize',sizeRail);
-      rail._sizeMotionRail=sizeRail;
     }
+    activateBars();activateRail();
+    window.addEventListener('resize',sizeRail);
+    function archiveOpened(e){
+      const el=e.target;
+      if(el instanceof HTMLDetailsElement&&el.open&&el.classList.contains('archive-group')){
+        activateBars(el);activateRail();
+      }
+    }
+    document.addEventListener('toggle',archiveOpened,true);
     // Merely an understated first entrance for text-only, non-data headings.
     // No transform on screenshots, their wrappers, cards, table labels or values.
     if(Element.prototype.animate){
@@ -964,7 +1169,8 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
       animations.forEach(a=>a.cancel());active.clear();
       document.removeEventListener('click',settleChanged);
       document.removeEventListener('input',settleChanged);
-      if(rail){window.removeEventListener('resize',rail._sizeMotionRail);delete rail._sizeMotionRail;rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
+      document.removeEventListener('toggle',archiveOpened,true);window.removeEventListener('resize',sizeRail);
+      if(rail){rail.classList.remove('motion-rail');rail.style.removeProperty('--rail-progress');rail.style.removeProperty('--rail-length')}
     };
   }
   configure();
@@ -979,12 +1185,26 @@ document.querySelectorAll('.usage-switch').forEach(b=>b.addEventListener('click'
  const months=[...document.querySelectorAll('.release-month')],button=document.getElementById('release-toggle-all');
  if(!button||!months.length)return;
  button.hidden=false;
- function labels(){const all=months.every(m=>m.open);button.textContent=all?'收起历史记录':'展开全部 199 个版本';button.setAttribute('aria-expanded',String(all))}
+ function labels(){const all=months.every(m=>m.open);button.textContent=all?'收起历史记录':'展开全部 200 个版本';button.setAttribute('aria-expanded',String(all))}
  button.addEventListener('click',()=>{const open=!months.every(m=>m.open);for(const month of months)month.open=open;labels()});
  months.forEach(m=>m.addEventListener('toggle',labels));
  function openHash(){const month=months.find(m=>'#'+m.id===location.hash);if(month)month.open=true}
  document.querySelectorAll('[data-release-month]').forEach(a=>a.addEventListener('click',()=>{const month=months.find(m=>'#'+m.id===a.getAttribute('href'));if(month)month.open=true}));
  window.addEventListener('hashchange',openHash);openHash();labels();
+})();
+</script>
+<script>
+(()=>{function reveal(hash,scroll){
+ if(!hash||hash==='#')return;
+ let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}
+ const t=document.getElementById(id);if(!t)return;
+ let opened=false;
+ for(let n=t;n;n=n.parentElement){if(n instanceof HTMLDetailsElement&&!n.open){n.open=true;opened=true}}
+ if(scroll&&opened)requestAnimationFrame(()=>t.scrollIntoView({block:'start',behavior:'instant'}));
+}
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal(a.hash||a.getAttribute('href'),false)});
+ window.addEventListener('hashchange',()=>reveal(location.hash,true));
+ reveal(location.hash,true);
 })();
 </script>
 </body>
