@@ -481,66 +481,66 @@
 <article class="eff-card"><div class="kind">原用时估算</div><h3>生成并发送交接表</h3><div class="eff-time"><span class="old">约 30 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:3.33%"></i></div></div></div><p><span class="measured">单次实测 45 秒</span>（取数至邮件发出）。</p><small>按 1 分钟保守计。</small></article>
 <article class="eff-card"><div class="kind">操作耗时估算</div><h3>库存查询</h3><div class="eff-time"><span class="old">约 60 秒</span><span class="arr">→</span><span class="after">约 10 秒</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:16.67%"></i></div></div></div><p>手机、电脑查库存。</p></article>
 <article class="eff-card"><div class="kind">操作耗时估算</div><h3>处理现场订单</h3><div class="eff-time"><span class="old">约 3 分钟</span><span class="arr">→</span><span class="after">约 1 分钟</span></div><div class="eff-bars" aria-hidden="true"><div class="bline">原流程<div class="track"><i style="width:100%"></i></div></div><div class="bline current">新流程<div class="track"><i style="width:33.33%"></i></div></div></div><p>自动填单、打印。</p></article></div></section><section class="section" id="principles">
- <div class="section-head"><div><span class="kicker">04</span><h2>工作原理</h2><p>从具体的门店需求出发，选择规则、模型和验证方法。</p></div></div>
+ <div class="section-head"><div><span class="kicker">04</span><h2>工作原理</h2></div></div>
  <div class="method-stack">
 <article class="method-card" id="principle-inventory">
   <div class="method-top">
-   <div><span class="method-label">01 · 库存检索</span><h3>从商品全名，变成逐层找货</h3><p>顾客可能只说“银色 X-T5 有货吗”。同事不应为了回答一个问题，再到 ERP 里猜一遍完整的商品名称。</p></div>
-   <div class="method-evidence"><span>现场查库存 · 用时估算</span><strong>60 秒 → 10 秒</strong><small>从查询流程到获得结果的操作时间估算，不是搜索接口测速。</small></div>
+   <div><span class="method-label">01 · 库存检索</span><h3>库存树与模糊匹配</h3><p>顾客只报机型和颜色，也能快速找货，不必知道 ERP 商品全名。</p></div>
+   <div class="method-evidence"><span>现场查库存 · 操作用时估算</span><strong>60 秒 → 10 秒</strong><small>非搜索接口测速。</small></div>
   </div>
   <ol class="method-flow" aria-label="库存查询步骤">
-    <li><span>01</span><b>库存同步</b><small>使用当前库存快照。</small></li>
-    <li><span>02</span><b>统一名称</b><small>处理大小写、全半角、标点。</small></li>
-    <li><span>03</span><b>树形 / 搜索</b><small>机型、单机或套机、颜色；也可按词检索。</small></li>
-    <li><span>04</span><b>返回结果</b><small>搜索先返回商品与可用量；完整配置且有权限时可查货位。</small></li>
+    <li><span>01</span><b>库存快照</b><small>同步最新记录。</small></li>
+    <li><span>02</span><b>名称归一</b><small>大小写、全半角、标点。</small></li>
+    <li><span>03</span><b>树形 / 搜索</b><small>按机型、配置、颜色筛选或按词匹配。</small></li>
+    <li><span>04</span><b>返回可用量</b><small>完整配置且有权限时可查货位。</small></li>
   </ol>
-  <div class="method-body"><p>库存树把不同套装和颜色分成层级，先缩小候选范围；熟悉型号的人可以直接搜索。输入 <code class="method-example">xt5</code> 能匹配 X-T5，但不会误匹配 X-T50，避免仅按字符串包含关系找错型号。</p></div>
-  <details class="method-detail"><summary>匹配规则与货位边界</summary><p>每份库存快照首次检索时建立本地名称索引，后续按归一化后的词匹配，并严格处理型号数字边界；无需每输入一次就访问 ERP。这是规则式模糊检索，不是语义搜索或拼写纠错。自由文本搜索不直接显示精确货位；需完整选定机型、配置、颜色并核对权限后查看。以一件代表商品绑定 SKU 与位置，不等于逐件追踪；重复扫码不会增加库存。</p></details>
+  <div class="method-body"><p><code class="method-example">xt5</code> 匹配 X-T5，不误匹配 X-T50。快照首次检索建本地索引，后续按词匹配。</p></div>
+  <details class="method-detail"><summary>匹配与货位规则</summary><p>规则式模糊检索，非语义搜索或拼写纠错。自由搜索不显示精确货位；完整选择机型、配置、颜色后按权限查询。货位绑定 SKU，独立于盘点及库存数量。</p></details>
 </article>
 <article class="method-card" id="principle-activity">
   <div class="method-top">
-   <div><span class="method-label">02 · 活动预测</span><h3>把报名进度变成到场范围</h3><p>一场活动当前报了十个人，不代表现场只有十个人。座位、器材和接待人数需要在开场前准备，基础课、讲座和外拍的报名节奏也不相同。</p></div>
-   <div class="method-evidence"><span>最终到场预测 · 平均绝对误差</span><strong>5.64 人</strong><small>2026.12.02 回看；经验模型 V1.1，36 场，每场最后一次事前预测对比人工确认到场。</small></div>
+   <div><span class="method-label">02 · 活动预测</span><h3>报名与到场预测</h3><p>开场前估计到场范围，提前安排座位和器材。</p></div>
+   <div class="method-evidence"><span>经验模型 V1.1 · 到场 MAE</span><strong>5.64 人</strong><small>12.02 回看 36 场，最后一次事前预测对照人工确认总到场。</small></div>
   </div>
   <ol class="method-flow" aria-label="活动预测步骤">
-    <li><span>01</span><b>同类历史</b><small>提取不同活动类型的报名进度曲线。</small></li>
-    <li><span>02</span><b>动态权重</b><small>离开场远，多参考历史；临近则更多采用当前报名。</small></li>
-    <li><span>03</span><b>估计到场</b><small>参考历史到场比例、现场报名估计和降雨修正。</small></li>
-    <li><span>04</span><b>活动准备</b><small>显示最终报名和到场的预测范围，辅助准备座位。</small></li>
+    <li><span>01</span><b>同类历史</b><small>基础课、讲座、外拍的报名曲线。</small></li>
+    <li><span>02</span><b>动态权重</b><small>早期偏重历史，临近偏重当前报名。</small></li>
+    <li><span>03</span><b>估计到场</b><small>历史到场比、现场到场估计、降雨。</small></li>
+    <li><span>04</span><b>预测范围</b><small>最终报名及到场。</small></li>
   </ol>
-  <div class="method-body"><p>在同一场活动的报名过程中不断估算最终规模，而不是用一条固定比例直接推算到场。提前 4–7 天预测的到场 MAE 为 <strong>7.71 人（35 场）</strong>，提前 1 天为 6.37 人（35 场）。MAE 表示平均相差多少人，越低越好；不能当成百分比准确率。</p></div>
-  <details class="method-detail"><summary>为什么选择经验模型？查看同场对照</summary><p>12 月 2 日复盘，在提前 1 天且有人工确认到场的同一批 34 场活动上，经验曲线 MAE 为 6.53 人，仅用当前报名乘历史到场比例为 7.95 人，TimesFM 3.0 候选实验为 9.02 人。当前默认经验模型在这组样本中误差更低，因此保留它。默认 V1.1 在活动当天沿用前一日报名快照并冻结事前预测，不用实时签到倒推；缺少快照时不补造预测。这是历史样本的验证，不保证未来每场都达到同样误差。</p></details>
+  <div class="method-body"><p>提前 4–7 天：<strong>7.71 人</strong>（35 场）；提前 1 天：6.37 人（35 场）。MAE 为平均绝对误差，非准确率。</p></div>
+  <details class="method-detail"><summary>模型对照 · 误差口径</summary><p>12.02 同场配对、提前 1 天（34 场）：经验模型 6.53 人，当前报名 × 历史到场比 7.95 人，TimesFM 3.0 实验 9.02 人（均为到场 MAE）。V1.1 当天冻结前一日快照，不用实时签到倒推；缺少快照不补造。</p></details>
 </article>
 <article class="method-card" id="principle-sales">
   <div class="method-top">
-   <div><span class="method-label">03 · 销售预测</span><h3>让更复杂的模型先通过回测</h3><p>门店销售具有星期节奏，也会受到新品和短期波动影响。预测用于经营参考，不能只因为算法复杂就把原本的预测规则换掉。</p></div>
-   <div class="method-evidence"><span>7 天销售额 WAPE · 离线实验</span><strong>25.11% → 21.67%</strong><small>原日历预测 → TimesFM 3.0 实验，降低 3.44 个百分点；非线上准确率。</small></div>
+   <div><span class="method-label">03 · 销售预测</span><h3>销售预测与回测</h3><p>适应星期规律与销售波动，候选模型先过时间顺序检验。</p></div>
+   <div class="method-evidence"><span>7 天销售额 WAPE · Mac 离线实验</span><strong>25.11% → 21.67%</strong><small>原日历模型 → TimesFM 3.0。</small></div>
   </div>
   <ol class="method-flow" aria-label="销售预测流程">
-    <li><span>01</span><b>已完成销售</b><small>仅用预测时点之前已经完成的营业数据。</small></li>
-    <li><span>02</span><b>近期基线</b><small>对最近四周销售额指数加权，越近权重越高。</small></li>
-    <li><span>03</span><b>候选模型</b><small>结合工作日 / 休息日、同星期的贝叶斯日历先验及短期回归。</small></li>
-    <li><span>04</span><b>时间验证</b><small>历史选权重、随后独立验证，未达升级门槛时保留当前组合。</small></li>
+    <li><span>01</span><b>历史销售</b><small>仅用时点前已完成数据。</small></li>
+    <li><span>02</span><b>基线</b><small>近四周销售额指数加权。</small></li>
+    <li><span>03</span><b>候选</b><small>贝叶斯日历先验与短期回归。</small></li>
+    <li><span>04</span><b>时间验证</b><small>独立检验，未达升级门槛保留当前组合。</small></li>
   </ol>
-  <div class="method-body"><p>月度预测回放保留已结束日期的销售实际值，只预测剩余天数，早期的回放不使用之后的数据。<strong>WAPE = 各预测窗口的绝对误差之和 ÷ 实际销售额绝对值之和。</strong> 它是整体相对误差，不是单次命中率，也不应换算成“准确率”。</p><p>2026.07.01—11.23 共 146 个逐日预测起点，预测随后 7 天销售额合计；TimesFM 3.0 仅用销售序列，作为 Mac 离线实验，尚未确认在门店启用。因预测窗口相互重叠，146 个起点不等于 146 个独立周。</p></div>
-  <details class="method-detail"><summary>真实回测的局限：为何保留原有周预测</summary><p>传统周预测方案以较早 8 周挑选候选权重、随后 4 周独立检验。11 月 23 日至 12 月 20 日四个完整周的整周销售额 WAPE：加权基线 54.2%，候选 65.0%，因此保留基线。另一个 TimesFM 离线实验虽整体改善，但在事后划分的销售下滑子集（30 个起点）误差达 52.09%；说明销售下滑和结构变化仍难预测。两组评估的时间窗口、样本及模型不同，不能直接横向替代。</p></details>
+  <div class="method-body"><p>2026.07.01—11.23，146 个逐日预测起点，预测随后 7 天合计（窗口重叠）。TimesFM 仅用历史销售序列，未确认门店启用。WAPE = 绝对误差之和 ÷ 实际销售额绝对值之和；不是准确率。</p></div>
+  <details class="method-detail"><summary>独立周回测与局限</summary><p>传统周预测前 8 周选权重；11.23—12.20 后 4 周，基线 WAPE 54.2%，候选 65.0%，保留基线。TimesFM 离线实验的事后销售下滑子集（30 个起点）WAPE 52.09%。两组样本口径不同；月内回放仅预测剩余日期。</p></details>
 </article>
 <article class="method-card" id="principle-handover">
   <div class="method-top">
-   <div><span class="method-label">04 · 自动交接</span><h3>把重复录入变成统一生成</h3><p>交班前原本需要打开多个后台，再把经营、客流和活动数据逐个填进 Excel。工作台在不改变门店原有表格习惯的前提下，减少手动搬运。</p></div>
-   <div class="method-evidence"><span>ERP 取数至邮件发出 · 单次实测</span><strong>45 秒</strong><small>2026.12.20 单次完整流程；日常对比按约 1 分钟保守估计。</small></div>
+   <div><span class="method-label">04 · 自动交接</span><h3>交接报表自动化</h3><p>沿用门店原有表格，减少多后台复制粘贴。</p></div>
+   <div class="method-evidence"><span>ERP 取数至邮件发出 · 单次实测</span><strong>45 秒</strong><small>2026.12.20；日常对比保守按 1 分钟。</small></div>
   </div>
   <ol class="method-flow" aria-label="交接表生成流程">
-    <li><span>01</span><b>并行取数</b><small>库存导出进入后台后，就开始销售查询。</small></li>
-    <li><span>02</span><b>分别验收</b><small>核对两份结果，均返回才结束同步。</small></li>
-    <li><span>03</span><b>合并填单</b><small>按营业日合并销售、客流、报名和排班。</small></li>
-    <li><span>04</span><b>核对发送</b><small>确认预览和最终附件一致，再发出邮件。</small></li>
+    <li><span>01</span><b>并行取数</b><small>库存转后台即查询销售。</small></li>
+    <li><span>02</span><b>核对结果</b><small>两份报表均返回。</small></li>
+    <li><span>03</span><b>按日填表</b><small>销售、客流、报名、排班。</small></li>
+    <li><span>04</span><b>确认发送</b><small>核对预览与邮件附件。</small></li>
   </ol>
-  <div class="method-body"><p>同一份 Excel 保留已有人工填写信息，只刷新自动栏位；减少手动复制和不同来源数据错位的机会。订单场景也沿用相同思路：按校准坐标在预印的租赁表单上套印器材、押金和归还日期，序列号有歧义时交给店员确认。</p></div>
+  <div class="method-body"><p>Excel 只刷新自动栏位，保留手动记录。</p></div>
 </article>
  </div>
- <p class="method-boundary">技术设计以已核实实现和历史评估为依据，公开展示概念工作流程与汇总误差；不包含业务原始数据和私有源码。</p>
 </section>
+
 <section class="section" id="gallery"><div class="section-head"><div><span class="kicker">05</span><h2>界面截图</h2><p>点击图片放大</p></div><small>开发版 · 示例数据</small></div><div class="gallery"><div class="gallery-desktop"><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/handover.png" data-title="今日交接" aria-label="放大今日交接"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/handover.png" alt="今日交接真实页面，含待处理事项、设备租赁、排班与交接表生成，演示字段已脱敏"></button><div class="gallery-caption"><span class="tag">01 · 日常运营</span><b>今日交接</b><p>待办、器材交接、排班、日报</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/operations.png" data-title="运营总览" aria-label="放大运营总览"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/operations.png" alt="运营总览真实界面，展示每日待办、活动和客流统计、异常提醒；经营数值为演示"></button><div class="gallery-caption"><span class="tag">02 · 运营看板</span><b>运营总览</b><p>待办、活动、客流、异常提醒</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/inventory-desktop.png" data-title="桌面库存看板" aria-label="放大桌面库存看板"><img loading="eager" decoding="async" fetchpriority="low" width="2880" height="1800" src="assets/inventory-desktop.png" alt="桌面库存看板真实界面，公开机型与镜头名称，库存值均为脱敏示意"></button><div class="gallery-caption"><span class="tag">03 · 库存管理</span><b>桌面库存看板</b><p>机型、套机、镜头及零库存</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/activities.png" data-title="活动报名预测" aria-label="放大活动报名预测"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/activities.png" alt="活动看板真实界面，保留公开课程名称，报名签到和预测值均为演示数据"></button><div class="gallery-caption"><span class="tag">04 · 活动管理</span><b>活动报名预测</b><p>报名、到场预测、活动状态</p></div></article><article class="gallery-card desktop"><button type="button" class="zoom-shot" data-img="assets/rental-print.png" data-title="租赁单打印" aria-label="放大租赁单打印"><img loading="eager" decoding="async" fetchpriority="low" width="1440" height="900" src="assets/rental-print.png" alt="真实租赁打印界面和演示租赁表单，姓名、单号、金额、日期均为示例"></button><div class="gallery-caption"><span class="tag">05 · 现场表单</span><b>租赁单打印</b><p>自动填单、核对、批量打印</p></div></article></div><div class="gallery-phone"><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/inventory-mobile.png" data-title="手机库存查询" aria-label="放大手机库存查询"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/inventory-mobile.png" alt="手机端按机型、单机身或套机及颜色查询库存的真实页面，SKU及库存数量为演示值"></button><div class="gallery-caption"><span class="tag">06 · 移动查询</span><b>手机库存查询</b><p>机型、套机、颜色逐级查询</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake.png" data-title="盘点任务进度" aria-label="放大盘点任务进度"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake.png" alt="智能盘点真实任务进度页面，进度、数量、日期与操作人均为脱敏演示"></button><div class="gallery-caption"><span class="tag">07 · 智能盘点</span><b>盘点任务进度</b><p>分类进度、账外核对、待复盘</p></div></article><article class="gallery-card phone"><button type="button" class="zoom-shot" data-img="assets/stocktake-scan.png" data-title="连续扫码识别" aria-label="放大连续扫码识别"><img loading="eager" decoding="async" fetchpriority="low" width="1340" height="2750" src="assets/stocktake-scan.png" alt="真实扫码器界面识别虚构DEMO条码，颜色区分本次或此前已盘点；视频输入是模拟标签"></button><div class="gallery-caption"><span class="tag">08 · 现场扫码</span><b>连续扫码识别</b><p>一维码连续识别、实时核对（模拟输入）</p></div></article></div></div></section><section class="section" id="history">
 <div class="section-head"><div><span class="kicker">06</span><h2>开发记录</h2></div></div>
 <div class="release-layout"><div class="panel"><div class="chart-head"><h3 id="chart-title">2026 年秋冬 · 提交量</h3><div class="chart-buttons" role="group" aria-label="图表类型"><button type="button" class="chart-switch" data-chart="commit" aria-pressed="true">提交</button><button type="button" class="chart-switch" data-chart="release" aria-pressed="false">发布</button></div></div><div id="chart-body" class="chart-body"></div><noscript><p>10、11、12 月分别提交 83、56、104 次，发布 53、50、96 个版本。</p></noscript><p class="chart-foot">9 月 Git 记录未覆盖。</p><div class="heatmap"><h3>每日提交热力图</h3><div class="heat-rows" id="heat-rows"></div><div class="heat-legend"><span>10/3、12/18 各 12 次 · 并列峰值</span><span class="heat-squares">0 <i style="--heat:#e9eef7"></i><i style="--heat:#d1defc"></i><i style="--heat:#96b0f4"></i><i style="--heat:#507ad9"></i><i style="--heat:#1b3d99"></i> 12</span></div></div></div><article class="timeline"><h3>2026</h3><ol>
