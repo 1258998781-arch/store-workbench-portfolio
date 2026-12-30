@@ -20,6 +20,26 @@
 
 [更多版本记录 ↗](https://1258998781-arch.github.io/store-workbench-portfolio/#releases)
 
+## 使用与开发数据
+
+**10,472** 次 HTTP 请求　·　**47** 个记录日　·　**223** 次/日（记录日均）
+
+请求量前五模块：今日交接 2,812 次、库存管理 2,073 次、系统维护 1,833 次、活动管理 1,225 次、经营分析 1,011 次。
+
+<sub>2026.11.04—12.20（20 日仅至 21:57）；统计已记录页面及部分表单请求，不等同访客或操作数，未覆盖日期不补零。</sub>
+
+| 日常操作 | 原用时 | 现用时 |
+| :--- | ---: | ---: |
+| 交接表 | 约 30 分钟 | **约 1 分钟** |
+| 查库存 | 约 60 秒 | **约 10 秒** |
+| 处理现场订单 | 约 3 分钟 | **约 1 分钟** |
+
+<sub>交接表从 ERP 取数至邮件发出，12 月 20 日单次实测 45 秒；除该实测外，其余用时均为操作估算。</sub>
+
+**98,586** 行应用代码　·　**40,160** 行测试代码　·　**244** 次 Git 提交
+
+<sub>代码按 12.28 正式版非空行统计，504 个应用文件及 269 个测试文件，应用不含测试、文档、工具及 vendor；Git 提交以 12.29 正式版本可达历史计数。</sub>
+
 ## 界面选页
 
 ### 年度参与海报
@@ -34,6 +54,27 @@
 
 [![月排班表，逐日列出早晚班在岗人数。](assets/roster-month.png)](assets/roster-month.png)
 
+### 今日交接
+
+[![今日交接页，经营数据、待办、当日租赁交接与班次。](assets/handover.png)](assets/handover.png)
+
+### 库存查询与扫码盘点
+
+[![桌面库存看板，按机型套装、颜色和镜头列出库存。](assets/inventory-desktop.png)](assets/inventory-desktop.png)
+
+<p align="center">
+<a href="assets/inventory-mobile.png"><img src="assets/inventory-mobile.png" width="236" alt="手机库存树：逐级选择机型、套机与颜色"></a>
+<a href="assets/stocktake-scan.png"><img src="assets/stocktake-scan.png" width="236" alt="连续扫码盘点：一维码模拟输入与已盘点状态"></a>
+</p>
+
+### 活动报名预测
+
+[![活动看板，报名进度、预估报名及到场人数。](assets/activities.png)](assets/activities.png)
+
+### 租赁单打印
+
+[![租赁订单自动填入器材、租期等信息后预览打印。](assets/rental-print.png)](assets/rental-print.png)
+
 [更多桌面和手机界面 ↗](https://1258998781-arch.github.io/store-workbench-portfolio/#gallery)　·　[实际使用记录 ↗](https://1258998781-arch.github.io/store-workbench-portfolio/#usage)
 
-<sub>截图取自工作台，人物、班次和订单均为演示数据。版本数统计原工作台的正式发布，不是本展示仓库的提交数。</sub>
+<sub>截图取自工作台，经营金额、人物、班次和订单均为演示数据。扫码图使用模拟输入。版本数统计原工作台的正式发布，不是本展示仓库的提交数。</sub>
